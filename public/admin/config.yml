@@ -2,9 +2,8 @@ backend:
   name: github
   repo: thedesignsworkshop-hue/materialamounts.com
   branch: main
-  # Replace __WORKER_URL__ with your deployed Cloudflare Worker URL, e.g. https://materialamounts-auth.YOUR-SUBDOMAIN.workers.dev
-  # See auth-worker/README.md. Do NOT put a client secret in this file.
-  base_url: __WORKER_URL__
+  # Auth Worker deployed 9 Dec 2026: https://materialamounts-auth.thedesignsworkshop.workers.dev
+  base_url: https://materialamounts-auth.thedesignsworkshop.workers.dev
   auth_endpoint: auth
   cms_label_prefix: '[cms] '
 
