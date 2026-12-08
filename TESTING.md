@@ -16,7 +16,36 @@
 - On-page: every indexable page has a unique title and meta description (120–160 chars after fixes), exactly one H1, canonical, OG tags. Fixed short descriptions: /contact/ (25→93 chars), /privacy-policy/ (36→142), /affiliate-disclosure/ (42→135), /about/ (85→136); /calculators/ title strengthened (34→82 chars); 404 description lengthened and canonical pointed at home, JSON-LD suppressed on 404.
 - Heading hierarchy: added H2 "Browse all calculators" (/calculators/), H2 "Latest guides" (/blog/), H2 sections on /about/, /contact/, /affiliate-disclosure/ so card H3s no longer follow H1 directly.
 - Structured data (all validated with Python json.loads; @graph): WebPage on every indexable page; WebSite (+ publisher Organization, name+URL only, no fake address/phone) on homepage; BreadcrumbList on calculators index, all 5 calculators, blog index, all 3 blog posts; FAQPage on all 5 calculators (paint + concrete are new, with matching visible FAQ sections); HowTo on deck stain (unchanged); Article on all 3 blog posts (real pubDate 2026-12-09, author "Material Amounts", no fake data). **SoftwareApplication deliberately NOT added**: the calculators are free web tools, not downloadable software, and adding it with no ratings would be thin markup. No ratings/reviews anywhere.
-- Internal linking: homepage now lists all 3 blog posts as cards (was a generic card); deck/wallpaper/paver calculator pages link to their matching blog guide; concrete links to the paver guide + blog index; paint links to blog index (no paint guide exists yet — content opportunity). Blog posts each link to their calculator. Link check over dist: 0 missing internal links.
+## Internal linking audit — 9 Dec 2026
+
+Link map built from dist HTML (18 indexable pages). No orphan pages: the nav/footer on
+every page links to home, calculators index, all 5 calculators, blog, about, contact,
+privacy, terms and affiliate disclosure, so every page has 19 raw inbound links. The
+real gaps were contextual (in-content) links, now fixed:
+- Paint calculator: generic "read the guides" → specific link to the paint guide
+  (/blog/how-much-paint-do-i-need/, anchor is the guide title).
+- Concrete calculator: same fix → specific link to the concrete guide, paver guide kept.
+- Blog template ([...slug].astro): new "Related guides" block on every post — up to 3
+  other posts, shared-tag first, then the rest, plus "See all calculators".
+  Verified in dist: all 5 posts show the block.
+- In-body cross-links added (Sources section, natural sentences): deck post → paver
+  guide + calculator; wallpaper post → paint guide + calculator; paver post →
+  concrete guide + calculator; paint post → wallpaper guide + calculator (deck link
+  already there); concrete post already linked paver guide + calculator.
+- Calculators index: added a line linking to the blog index and the two newest
+  guides (paint, concrete).
+- Blog index: added "Every guide has a matching free calculator. See all calculators."
+- Contact: added "you may already find the answer in our calculators or guides".
+- Affiliate disclosure: was the only page with 0 in-main links; added "The calculators
+  on this site are free to use either way."
+- About already linked all 5 calculators, blog, terms and contact. Privacy links only
+  to contact (acceptable for a legal page); terms links to affiliate, privacy, contact.
+- Anchor text: post/calculator titles and natural phrases only; no "click here", no
+  keyword stuffing (checked in dist).
+- After fixes: 0 missing internal page links in dist (favicon.svg and /_astro/*.css
+  are assets that exist on disk), 1 H1 per indexable page, sitemap 18 URLs.
+- Backlink strategy file: workspace/goals/launch-materialamounts-com-calculator-website/backlink-strategy.md
+  — 20 targets, all "not contacted", GitHub PR spec, 3 draft outreach emails (not sent).
 - Content added: /terms/ page (Terms of Use + Disclaimer, estimates only, no guarantee, no fake business address), footer link added; paint + concrete each gained a visible FAQ section (3 Q&As) and a "How to use the result" section. Formulas, worked examples, existing FAQs and JSON-LD content untouched.
 - Performance: dist 340K total, 17 pages; largest HTML file 24K; no external fonts, no images, no external scripts on public pages (only Sveltia CDN on /admin/); inline vanilla JS only. Core Web Vitals targets are plausible (static HTML, no render-blocking third-party JS) but LCP/INP/CLS can only be measured in a real browser / PageSpeed, not verified here.
 - GA4: set later by the main agent — Measurement ID G-FRFZ52HEHF, verified live (see MEMORY.md, 9 Dec 2026 03:47 PKT). The "blank" note above is superseded.
@@ -88,7 +117,71 @@ Logic lives in `src/lib/calculators.mjs` and is mirrored in each page's inline s
 - How much deck stain: 1,110 words
 - Wallpaper strip method: 1,279 words
 - Paver base and sand: 1,235 words
+- How much paint do I need: 2,141 words (whole file incl. frontmatter/tables; longer than the ~1,200-word existing posts because the brief required a brand coverage table, a common-room table, a UK worked example, UK tin sizes, ceilings/trim/primer and FAQ — all substantive, no filler)
+- How much concrete do I need: 2,058 words (whole file incl. frontmatter/tables; longer for the same reason: slab table, bags-per-yard table, bags-vs-ready-mix rule, UK cubic metres/25 kg bags, footings/post holes, FAQ)
 - Note: two posts are slightly over the 800-1,200 target (by 35 and 79 words). Content is unique, with worked examples, FAQ and sources. Trimming is optional.
+
+## New blog guides — 9 Dec 2026 (local only, NOT pushed or deployed)
+- `src/content/blog/how-much-paint-do-i-need.md` — target "how much paint do I need". Worked examples match the calculator exactly: 400 sq ft, 2 coats, 350 sq ft/gal, 10% waste = 2.51 gal, buy 3 gal / 9.5 L; 12x12 ft room, 1 door + 2 windows = 333 sq ft = 2.09 gal; UK 4 x 3.5 m bedroom = 32.6 sq m = 5.4 L at 12 sq m/L. Brand coverage verified by web search against makers' data sheets (SW 350-400, BM Regal 400-450, Aura 350-400, Behr 250-400, primer 200-300 typical); labelled as data-sheet figures for smooth primed surfaces, tin is final authority. Room table recomputed in Python (10x10/12x12/12x14/14x16, 8 ft ceilings, 350 sq ft/gal, 10% waste). UK tin table at 12 sq m/L, 2 coats.
+- `src/content/blog/how-much-concrete-do-i-need.md` — target "how much concrete do I need". Worked examples match the calculator exactly: 10x10 ft x 4 in = 33.33 cu ft = 1.23 cu yd, 56 x 80 lb / 75 x 60 lb bags (62 x 80 lb with 10% waste); 20x12 ft x 6 in = 120 cu ft = 4.44 cu yd, 200 x 80 lb / 267 x 60 lb. Bag yields verified against QUIKRETE data sheet (40 lb 0.30, 60 lb 0.45, 80 lb 0.60 cu ft; 45/60/90 per cu yd). Slab table recomputed in Python. UK: 25 kg bag ~0.012 cu m (sources range 0.011-0.0125, labelled approximate, check the sack), 0.94 cu m slab = ~79 bags; shed base 2.4 x 1.8 m x 100 mm = 0.43 cu m = ~36 bags; post hole 300 mm x 600 mm minus post = 0.036 cu m, 2-3 Postcrete bags per post (sources disagree 1-4; hedged, check the bag). Plan-file figure "25 kg = 0.018 cu m / 56 per m3" was NOT used — it conflicts with the density-based figures from multiple UK sources.
+- Build: 19 pages, sitemap includes both new posts (now 5 blog posts), 1 H1 per post, Article JSON-LD present, all internal links in both posts resolve (16 links each, 0 missing).
+
+## US/UK toggle tests — 9 Dec 2026 (Bug 1 fix)
+
+Before the fix, paint/wallpaper/paver/concrete toggles reset every field to the
+page defaults, discarding an edited value (e.g. paint 800 sq ft → UK showed
+37.16 sq m, the 400 default converted, and back to US showed 400). Each of
+the four now stores canonical US values internally, exactly like deck-stain
+already did, converts from them on every toggle, and restores them exactly
+on toggle back to US. A metric edit stores the unrounded US equivalent.
+UK results are metric-first; US output is byte-identical to before.
+
+Tested with a Node fake-DOM harness (`/tmp/test-toggles.mjs`) that runs each
+page's real inline script plus the shared Base script: **59 checks, 0 failed**.
+
+- Paint: 800 sq ft → UK 74.32 sq m, Buy leads "19.0 litres", coverage
+  "350 sq ft/gal (8.6 sq m/L)", area "74.3 sq m (800 sq ft)", preset label
+  "Medium room · 37.2 sq m" → US back to 800 exactly, "5.03 gallons",
+  preset label "400 sq ft". Metric edit 74.32 sq m → US 799.97 (74.32 sq m
+  is genuinely 799.97 sq ft), result still 5.03 gal. Slider in UK: value
+  74.32, max rescaled 2000 → 185.81, end label "185.81"; back to US max 2000.
+- Wallpaper: 15 ft wall → 4 rolls → UK ww 4.57, wh 2.44, ded 1.39, rep
+  30.48, rw 52.07, rl 10.06; strip length "2.84 m (9.33 ft)", wall area
+  metric-first; ded label "sq m", rep/roll-width labels "cm" → US back to
+  15 / 8 / 15 / 12 / 20.5 / 33 exactly, 4 rolls.
+- Paver: 20 ft → 210 pavers → UK l 6.10, w 3.05, area "18.6 sq m
+  (200 sq ft)", base depth "102 mm (4 in)" → US back to 20 / 10 exactly,
+  210 pavers.
+- Concrete: 20 ft → 2.47 cu yd → UK l 6.10, Buy "1.89 cubic metres
+  (2.47 cubic yards)", volume "1.89 cu m (66.7 cu ft)", depth "102 mm
+  (4 in)" → US back to 20 exactly, 2.47 cu yd.
+- Deck (regression, unchanged logic): 20 ft → 2.21 gal → UK 6.10 m,
+  "8.4 litres", slider max rescaled 40 → 12.19 → US back to 20 exactly,
+  2.21 gal.
+- Presets: Base preset handler already switches to US first when in UK
+  mode; verified working for all five calculators (preset values are US
+  units and are no longer read as metres). Preset labels now also show
+  the active unit on the four fixed pages.
+- Sliders: Base now rescales each slider's range and end labels by the
+  input's `data-uk-factor` (ft→m 0.3048, sq ft→sq m 0.092903, in→cm 2.54)
+  on toggle, and restores the US range on toggle back.
+- Defaults still match the worked examples: paint 400 sq ft / 2 coats =
+  2.51 gal, wallpaper 12×8 ft = 3 rolls, paver 12×10 ft = 126 pavers,
+  concrete 10×10×4 in = 1.23 cu yd / 75×60 lb / 56×80 lb bags,
+  deck 16×12 ft = 1.86 gal. Formulas, defaults, URLs, SEO meta and
+  JSON-LD unchanged.
+
+## Contrast fix — 9 Dec 2026 (Bug 2)
+
+PageSpeed Accessibility flagged pale grey text. Two variables darkened in
+`src/styles/global.css`, design (forest green + amber) unchanged:
+- `--faint` #8a978d → #55645a: breadcrumb, unit labels ("sq ft"), range
+  end labels, field hints/tips. Contrast on #f6f8f4: 2.85:1 → **5.85:1**;
+  on white: **6.26:1**. Passes 4.5:1.
+- `--accent-2` #c77f0a → #8a5a00: header/footer brand "Amounts" text
+  (its only use). Contrast on white: 3.25:1 → **5.93:1**. Passes 4.5:1.
+- `--muted` #57685d already passed (5.93:1 on white) and was left alone.
+- Verified in the built CSS bundle (`dist/_astro/*.css`).
 
 ## Mobile / responsiveness
 - CSS is plain, mobile-first, inlined in built HTML. Breakpoint `@media(max-width:640px)`: calculator 2-column rows collapse to 1 column, H1 shrinks, hero padding reduces.

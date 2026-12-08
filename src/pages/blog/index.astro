@@ -9,5 +9,6 @@ const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()
 <h2>Latest guides</h2>
 <div class="grid">
 {posts.map((p) => <article class="card"><h3><a href={`/blog/${p.slug}/`}>{p.data.title}</a></h3><p>{p.data.description}</p><p class="small">{p.data.pubDate.toDateString()} · {p.data.author}</p></article>)}
+<p>Every guide has a matching free calculator. See <a href="/calculators/">all calculators</a>.</p>
 </div>
 </Base>

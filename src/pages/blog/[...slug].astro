@@ -7,6 +7,9 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await post.render();
+const allPosts = (await getCollection('blog')).filter((p) => p.slug !== post.slug);
+const byTag = allPosts.filter((p) => (p.data.tags || []).some((t) => (post.data.tags || []).includes(t)));
+const related = [...byTag, ...allPosts.filter((p) => !byTag.includes(p))].slice(0, 3);
 const url = `https://materialamounts.com/blog/${post.slug}/`;
 const articleSchema = {
   "@type": "Article",
@@ -26,5 +29,12 @@ const articleSchema = {
 <p class="small">{post.data.pubDate.toDateString()} · {post.data.author}</p>
 <Content />
 </article>
+<div class="content-card">
+<h2>Related guides</h2>
+<ul>
+{related.map((r) => <li><a href={`/blog/${r.slug}/`}>{r.data.title}</a></li>)}
+</ul>
+<p>Every guide has a matching free calculator. See <a href="/calculators/">all calculators</a>.</p>
+</div>
 <p><a href="/blog/">← All guides</a></p>
 </Base>

@@ -96,3 +96,5 @@ No. Pavers need a compacted gravel base and a bedding sand layer, or they will s
 ## Sources
 
 Base depth 4 to 6 in and bedding sand 1 in are standard patio guidance from paver manufacturers and trade guides. Gravel and sand density of about 100 lb per cu ft is a standard estimate. Check your supplier for local figures.
+
+Pouring a concrete slab instead of laying pavers? See our [concrete guide](/blog/how-much-concrete-do-i-need/) and the [concrete calculator](/calculators/concrete/).

@@ -98,3 +98,5 @@ Yes, if the leftover piece is long enough and the pattern matches. The calculato
 ## Sources
 
 US roll size 20.5 in by 33 ft and Euro roll size 53 cm by 10.05 m are common product sizes. Check your roll label, sizes vary by brand and product.
+
+Painting the same room instead of wallpapering it? See our [paint guide](/blog/how-much-paint-do-i-need/) and the [paint calculator](/calculators/paint/).

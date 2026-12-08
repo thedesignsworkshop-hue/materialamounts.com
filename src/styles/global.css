@@ -3,9 +3,9 @@
    All calculator formulas live in src/lib/calculators.mjs and in each
    page's inline script; this file only styles them. */
 :root{
-  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211a; --muted:#57685d; --faint:#8a978d;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211a; --muted:#57685d; --faint:#55645a;
   --brand:#0e4d2e; --brand-2:#157347; --brand-3:#0a3a22; --brand-soft:#e3efe6;
-  --accent:#e9a319; --accent-2:#c77f0a; --accent-soft:#fdf3d7;
+  --accent:#e9a319; --accent-2:#8a5a00; --accent-soft:#fdf3d7;
   --teal:#0f766e; --clay:#b4532a; --rose:#9d3a5a; --slate:#475569;
   --line:#dde6dd; --line-strong:#c4d2c6;
   --shadow-sm:0 1px 2px rgba(18,33,26,.06),0 2px 8px rgba(18,33,26,.05);

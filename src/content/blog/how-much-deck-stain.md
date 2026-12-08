@@ -90,3 +90,5 @@ It depends on product, sun, rain and foot traffic. Transparent stains often last
 ## Sources
 
 Coverage ranges are standard product-label ranges for deck stain. This page uses 300 sq ft per gallon for smooth wood and 200 sq ft per gallon for rough wood as mid-range defaults. Check your tin for the exact figure for your product.
+
+Planning the patio next to the deck? See our [paver base and sand guide](/blog/paver-base-and-sand/) and the [paver calculator](/calculators/paver/).

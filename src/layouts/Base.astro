@@ -126,6 +126,9 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
     var min = parts[0] || '0', max = parts[1] || '100', step = parts[2] || '1';
     var range = document.createElement('input');
     range.type = 'range'; range.min = min; range.max = max; range.step = step;
+    /* Keep the original US range so a unit toggle can rescale the slider
+       (and its end labels) to metric and back without losing the scale. */
+    range.dataset.omin = min; range.dataset.omax = max; range.dataset.ostep = step;
     range.setAttribute('aria-label', (input.getAttribute('aria-label') || input.id || 'value') + ' slider');
     range.className = 'field-slider';
     input.parentNode.insertBefore(range, input.nextSibling);
@@ -141,13 +144,27 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
     input.addEventListener('input', function(){ syncRange(range, input); });
     input.addEventListener('change', function(){ syncRange(range, input); });
   });
-  /* re-sync sliders after a unit toggle changes the values */
+  /* re-sync sliders after a unit toggle changes the values.
+     In UK mode the slider range and its end labels are rescaled by the
+     input's data-uk-factor (ft->m 0.3048, sq ft->sq m 0.092903,
+     in->cm 2.54, unitless 1), so the thumb position and labels match the
+     displayed metric value. In US mode the original US range is restored. */
+  function fmtNum(v){ return String(Math.round(v * 100) / 100); }
   $$('.toggle button').forEach(function(btn){
     btn.addEventListener('click', function(){
       setTimeout(function(){
+        var uk = document.getElementById('btn-uk') && document.getElementById('btn-uk').classList.contains('active');
         $$('input[data-slider]').forEach(function(input){
           var range = input.parentNode.querySelector('input[type="range"]');
-          if (range) syncRange(range, input);
+          if (!range) return;
+          var f = uk ? (parseFloat(input.getAttribute('data-uk-factor') || '1') || 1) : 1;
+          var omin = parseFloat(range.dataset.omin || range.min);
+          var omax = parseFloat(range.dataset.omax || range.max);
+          var ostep = parseFloat(range.dataset.ostep || range.step);
+          range.min = omin * f; range.max = omax * f; range.step = ostep * f;
+          var labs = input.parentNode.querySelectorAll('.range-labels span');
+          if (labs.length >= 2) { labs[0].textContent = fmtNum(omin * f); labs[1].textContent = fmtNum(omax * f); }
+          syncRange(range, input);
         });
       }, 30);
     });

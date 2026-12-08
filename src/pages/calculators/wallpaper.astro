@@ -25,19 +25,19 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <button class="preset" type="button" data-preset='{"ww":"15","wh":"9","ded":"20","rep":"12","rw":"20.5","rl":"33"}'>Large 15 × 9 ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="ww">Wall width <span class="u">ft</span></label><input id="ww" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" /></div>
-<div class="field"><label for="wh">Wall height <span class="u">ft</span></label><input id="wh" type="number" min="0" step="0.01" value="8" data-slider="0:15:0.5" /></div>
+<div class="field"><label for="ww">Wall width <span class="u">ft</span></label><input id="ww" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
+<div class="field"><label for="wh">Wall height <span class="u">ft</span></label><input id="wh" type="number" min="0" step="0.01" value="8" data-slider="0:15:0.5" data-uk-factor="0.3048" /></div>
 </div>
 <div class="row">
-<div class="field"><label for="ded">Doors and windows to deduct (sq ft, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
-<div class="field"><label for="rep">Pattern repeat (in, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" data-slider="0:24:1" /></div>
+<div class="field"><label for="ded">Doors and windows to deduct (<span class="u-area">sq ft</span>, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
+<div class="field"><label for="rep">Pattern repeat (<span class="u-in">in</span>, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" data-slider="0:24:1" data-uk-factor="2.54" /></div>
 </div>
 </div>
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Your roll</h2>
 <p class="step-hint">Check the roll label. A US roll is usually 20.5 in × 33 ft, a Euro roll 53 cm × 10.05 m.</p>
 <div class="row">
-<div class="field"><label for="rw">Roll width (in)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
-<div class="field"><label for="rl">Roll length (ft)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
+<div class="field"><label for="rw">Roll width (<span class="u-in">in</span>)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
+<div class="field"><label for="rl">Roll length (<span class="u">ft</span>)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
 </div>
 </div>
 </form>
@@ -76,16 +76,49 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 </div>
 <script>
 const $=id=>document.getElementById(id); let mode='us';
-function calc(){
-  let W=parseFloat($('ww').value)||0, H=parseFloat($('wh').value)||0, D=parseFloat($('ded').value)||0, R=parseFloat($('rep').value)||0, RW=parseFloat($('rw').value)||0, RL=parseFloat($('rl').value)||0;
-  if(mode==='uk'){W=W/0.3048;H=H/0.3048;D=D/0.092903;R=R/2.54;RW=RW/2.54;RL=RL/0.3048;}
-  const strip=(H*12+R+4)/12, per=Math.max(1,Math.floor(RL/strip)), need=Math.ceil(((W*12)/RW)*1.10), rolls=Math.ceil(need/per);
-  $('out').textContent='Buy: '+rolls+' roll'+(rolls>1?'s':'');
-  $('list').innerHTML='<li>Strips needed: '+need+' · Strips per roll: '+per+'</li><li>Strip length: '+strip.toFixed(2)+' ft ('+(strip*0.3048).toFixed(2)+' m)</li><li>Wall area after deduction: '+Math.max(0,W*H-D).toFixed(0)+' sq ft</li><li>Spare: 10% included</li>';
+// Canonical values, stored once in US units from the page's defaults:
+// ww/wh/rl in ft, ded in sq ft, rep/rw in inches. Displayed values are
+// only a 2dp presentation of these. Every toggle converts from these
+// stored values, and toggling back to US restores them exactly, so an
+// edited value is never discarded by a toggle. A metric edit stores the
+// unrounded US equivalent (m / 0.3048, sq m / 0.092903, cm / 2.54).
+const us={};
+['ww','wh','ded','rep','rw','rl'].forEach(id=>{ us[id]=parseFloat($(id).value)||0; });
+const FT=['ww','wh','rl'], IN=['rep','rw'];
+function fmt(v){ return v.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+function show(id){ return FT.includes(id) ? (us[id]*0.3048).toFixed(2) : id==='ded' ? (us[id]*0.092903).toFixed(2) : (us[id]*2.54).toFixed(2); }
+// Preset labels show wall size in the active unit (ft in US, m in UK).
+const presetBtns=Array.from(document.querySelectorAll('.preset'));
+const presetOrig=presetBtns.map(b=>b.textContent);
+function presetLabels(){
+  presetBtns.forEach((b,i)=>{
+    let v={}; try{ v=JSON.parse(b.getAttribute('data-preset')||'{}'); }catch(e){}
+    const name=presetOrig[i].replace(/^([^\d]*).*$/,'$1').trim();
+    b.textContent = mode==='uk'
+      ? name+' '+(parseFloat(v.ww||0)*0.3048).toFixed(2)+' × '+(parseFloat(v.wh||0)*0.3048).toFixed(2)+' m'
+      : presetOrig[i];
+  });
 }
-document.querySelectorAll('#f input').forEach(e=>e.addEventListener('input',calc));
-$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('ww').value=12;$('wh').value=8;$('ded').value=15;$('rep').value=12;$('rw').value=20.5;$('rl').value=33;document.querySelectorAll('.u').forEach(e=>e.textContent='ft');calc();}});
-$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('ww').value=3.66;$('wh').value=2.44;$('ded').value=1.39;$('rep').value=30.48;$('rw').value=52.07;$('rl').value=10.06;document.querySelectorAll('.u').forEach(e=>e.textContent='m');calc();}});
+function calc(){
+  const W=us.ww, H=us.wh, D=us.ded, R=us.rep, RW=us.rw, RL=us.rl;
+  const strip=(H*12+R+4)/12, per=Math.max(1,Math.floor(RL/strip)), need=Math.ceil(((W*12)/RW)*1.10), rolls=Math.ceil(need/per);
+  const wallArea=Math.max(0,W*H-D);
+  $('out').textContent='Buy: '+rolls+' roll'+(rolls>1?'s':'');
+  if(mode==='us'){
+    $('list').innerHTML='<li>Strips needed: '+need+' · Strips per roll: '+per+'</li><li>Strip length: '+strip.toFixed(2)+' ft ('+(strip*0.3048).toFixed(2)+' m)</li><li>Wall area after deduction: '+wallArea.toFixed(0)+' sq ft</li><li>Spare: 10% included</li>';
+  } else {
+    $('list').innerHTML='<li>Strips needed: '+need+' · Strips per roll: '+per+'</li><li>Strip length: '+(strip*0.3048).toFixed(2)+' m ('+strip.toFixed(2)+' ft)</li><li>Wall area after deduction: '+(wallArea*0.092903).toFixed(1)+' sq m ('+wallArea.toFixed(0)+' sq ft)</li><li>Spare: 10% included</li>';
+  }
+}
+document.querySelectorAll('#f input').forEach(e=>e.addEventListener('input',()=>{
+  const v=parseFloat(e.value)||0;
+  if(FT.includes(e.id)) us[e.id]= mode==='us' ? v : v/0.3048;
+  else if(e.id==='ded') us[e.id]= mode==='us' ? v : v/0.092903;
+  else if(IN.includes(e.id)) us[e.id]= mode==='us' ? v : v/2.54;
+  calc();
+}));
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');Object.keys(us).forEach(id=>{$(id).value=fmt(us[id]);});document.querySelectorAll('.u').forEach(e=>e.textContent='ft');document.querySelectorAll('.u-in').forEach(e=>e.textContent='in');document.querySelectorAll('.u-area').forEach(e=>e.textContent='sq ft');presetLabels();calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');Object.keys(us).forEach(id=>{$(id).value=show(id);});document.querySelectorAll('.u').forEach(e=>e.textContent='m');document.querySelectorAll('.u-in').forEach(e=>e.textContent='cm');document.querySelectorAll('.u-area').forEach(e=>e.textContent='sq m');presetLabels();calc();}});
 calc();
 </script>
 </Base>

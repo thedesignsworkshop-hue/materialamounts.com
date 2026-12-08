@@ -25,8 +25,8 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <button class="preset" type="button" data-preset='{"l":"10","w":"4"}'>Path 10 × 4 ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" /></div>
-<div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" /></div>
+<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
+<div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
 </div>
 </div>
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Paver size</h2>
@@ -79,18 +79,44 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 </div>
 <script>
 const $=id=>document.getElementById(id); let mode='us';
+// Canonical patio size, stored once in ft from the page's US defaults.
+// Displayed values are only a 2dp presentation of these. Every toggle
+// converts from these stored values, and toggling back to US restores
+// them exactly, so an edited value is never discarded by a toggle.
+// A metric edit stores m / 0.3048 unrounded.
+const ft={l:parseFloat($('l').value)||0, w:parseFloat($('w').value)||0};
+function fmt(v){ return v.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+// Preset labels show patio size in the active unit (ft in US, m in UK).
+const presetBtns=Array.from(document.querySelectorAll('.preset'));
+const presetOrig=presetBtns.map(b=>b.textContent);
+function presetLabels(){
+  presetBtns.forEach((b,i)=>{
+    let v={}; try{ v=JSON.parse(b.getAttribute('data-preset')||'{}'); }catch(e){}
+    const name=presetOrig[i].replace(/^([^\d]*).*$/,'$1').trim();
+    b.textContent = mode==='uk'
+      ? name+' '+(parseFloat(v.l||0)*0.3048).toFixed(2)+' × '+(parseFloat(v.w||0)*0.3048).toFixed(2)+' m'
+      : presetOrig[i];
+  });
+}
 function calc(){
-  let L=parseFloat($('l').value)||0,W=parseFloat($('w').value)||0;
-  if(mode==='uk'){L=L/0.3048;W=W/0.3048;}
+  const L=ft.l, W=ft.w;
   const area=L*W, pArea=(parseFloat($('pl').value)*parseFloat($('pw').value))/144;
   const pav=Math.ceil(area/pArea*(1+parseFloat($('waste').value)/100));
   const base=(area*(parseFloat($('base').value)/12)*100)/2000, sand=(area*(1/12)*100)/2000, poly=Math.ceil(area/80);
+  const depth=parseFloat($('base').value);
   $('out').textContent='Buy: '+pav+' pavers';
-  $('list').innerHTML='<li>Area: '+area.toFixed(0)+' sq ft ('+(area*0.092903).toFixed(1)+' sq m)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+$('base').value+' in</li>';
+  if(mode==='us'){
+    $('list').innerHTML='<li>Area: '+area.toFixed(0)+' sq ft ('+(area*0.092903).toFixed(1)+' sq m)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+depth+' in</li>';
+  } else {
+    $('list').innerHTML='<li>Area: '+(area*0.092903).toFixed(1)+' sq m ('+area.toFixed(0)+' sq ft)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+(depth*25.4).toFixed(0)+' mm ('+depth+' in)</li>';
+  }
 }
-document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',calc));
-$('btn-uk').addEventListener('click',()=>{mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('l').value=3.66;$('w').value=3.05;document.querySelectorAll('.u').forEach(e=>e.textContent='m');calc();});
-$('btn-us').addEventListener('click',()=>{mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('l').value=12;$('w').value=10;document.querySelectorAll('.u').forEach(e=>e.textContent='ft');calc();});
+document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',()=>{
+  if(e.id==='l'||e.id==='w'){ const v=parseFloat(e.value)||0; ft[e.id]= mode==='us' ? v : v/0.3048; }
+  calc();
+}));
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('l').value=(ft.l*0.3048).toFixed(2);$('w').value=(ft.w*0.3048).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='m');presetLabels();calc();}});
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('l').value=fmt(ft.l);$('w').value=fmt(ft.w);document.querySelectorAll('.u').forEach(e=>e.textContent='ft');presetLabels();calc();}});
 calc();
 </script>
 </Base>

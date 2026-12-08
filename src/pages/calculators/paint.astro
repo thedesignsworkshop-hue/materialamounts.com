@@ -25,7 +25,7 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <button class="preset" type="button" data-preset='{"area":"600"}'>Large room · 600 sq ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" data-slider="0:2000:10" /></div>
+<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" data-slider="0:2000:10" data-uk-factor="0.092903" /></div>
 <div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
 </div>
 <p class="field-hint">Tip: measure each wall (length × height) and add the areas together. Deduct large windows and doors if you like, or leave them in as spare.</p>
@@ -61,7 +61,7 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <details><summary>Should I deduct doors and windows?</summary><p>You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups.</p></details></div>
 <div class="content-card">
 <h2>More calculators</h2>
-<p>More home materials guides: <a href="/blog/">read the guides</a>.</p>
+<p>Read the full guide: <a href="/blog/how-much-paint-do-i-need/">How much paint do I need? Coverage, formula and examples for any room</a>.</p>
 <div class="related">
 <a href="/calculators/wallpaper/"><CalcIcon kind="wallpaper" /> Wallpaper Calculator <span>→</span></a>
 <a href="/calculators/deck-stain/"><CalcIcon kind="deck-stain" /> Deck Stain Calculator <span>→</span></a>
@@ -70,10 +70,40 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 </div>
 <script>
 const $=id=>document.getElementById(id); let mode='us';
-function calc(){let A=parseFloat($('area').value)||0; if(mode==='uk')A=A/0.092903; const g=A/350*parseFloat($('coats').value)*1.10; $('out').textContent='Buy: '+g.toFixed(2)+' gallons ('+(g*3.78541).toFixed(1)+' litres)'; $('list').innerHTML='<li>Exact: '+g.toFixed(2)+' gallons / '+(g*4).toFixed(1)+' quarts</li><li>Coverage: 350 sq ft/gal · Coats: '+$('coats').value+' · Waste: 10%</li>';}
-document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',calc));
-$('btn-uk').addEventListener('click',()=>{mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('area').value=37.16;document.querySelectorAll('.u').forEach(e=>e.textContent='sq m');calc();});
-$('btn-us').addEventListener('click',()=>{mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('area').value=400;document.querySelectorAll('.u').forEach(e=>e.textContent='sq ft');calc();});
+// Canonical wall area, stored once in sq ft from the page's US default.
+// Displayed values are only a 2dp presentation of this. Every toggle
+// converts from this stored value, and toggling back to US restores it
+// exactly, so an edited value is never discarded by a toggle. A metric
+// edit stores m2 / 0.092903 unrounded.
+let areaSqFt=parseFloat($('area').value)||0;
+function fmt(v){ return v.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+// Preset labels show the area in the active unit (sq ft in US, sq m in UK).
+const presetBtns=Array.from(document.querySelectorAll('.preset'));
+const presetOrig=presetBtns.map(b=>b.textContent);
+function presetLabels(){
+  presetBtns.forEach((b,i)=>{
+    let v={}; try{ v=JSON.parse(b.getAttribute('data-preset')||'{}'); }catch(e){}
+    const a=parseFloat(v.area)||0;
+    b.textContent = mode==='uk'
+      ? presetOrig[i].split('·')[0].trim()+' · '+(a*0.092903).toFixed(1)+' sq m'
+      : presetOrig[i];
+  });
+}
+function calc(){
+  const coats=parseFloat($('coats').value);
+  const g=areaSqFt/350*coats*1.10, litres=g*3.78541, cans=Math.ceil(g);
+  if(mode==='us'){
+    $('out').textContent='Buy: '+g.toFixed(2)+' gallons ('+litres.toFixed(1)+' litres)';
+    $('list').innerHTML='<li>Exact: '+g.toFixed(2)+' gallons / '+(g*4).toFixed(1)+' quarts</li><li>Coverage: 350 sq ft/gal · Coats: '+coats+' · Waste: 10%</li>';
+  } else {
+    $('out').textContent='Buy: '+litres.toFixed(1)+' litres ('+cans+' approx gallon can'+(cans>1?'s':'')+')';
+    $('list').innerHTML='<li>Exact: '+litres.toFixed(1)+' litres / '+g.toFixed(2)+' gallons</li><li>Area: '+(areaSqFt*0.092903).toFixed(1)+' sq m ('+areaSqFt.toFixed(0)+' sq ft)</li><li>Coverage: 350 sq ft/gal ('+(350*0.092903/3.78541).toFixed(1)+' sq m/L) · Coats: '+coats+' · Waste: 10%</li>';
+  }
+}
+$('area').addEventListener('input',()=>{ const v=parseFloat($('area').value)||0; areaSqFt = mode==='us' ? v : v/0.092903; calc(); });
+$('coats').addEventListener('input',calc);
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('area').value=(areaSqFt*0.092903).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='sq m');presetLabels();calc();}});
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('area').value=fmt(areaSqFt);document.querySelectorAll('.u').forEach(e=>e.textContent='sq ft');presetLabels();calc();}});
 calc();
 </script>
 </Base>
