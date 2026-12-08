@@ -3,6 +3,16 @@ import Base from '../layouts/Base.astro';
 import CalcIcon from '../components/CalcIcon.astro';
 import site from '../data/site.json';
 import calcs from '../data/calculators.json';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const websiteSchema = {
+  "@type": "WebSite",
+  "name": site.siteName,
+  "url": "https://materialamounts.com/",
+  "description": site.description,
+  "inLanguage": "en-GB",
+  "publisher": { "@type": "Organization", "name": site.siteName, "url": "https://materialamounts.com/" }
+};
 const cards = [
   { slug: 'deck-stain', cat: 'outdoor wood', meta: 'Gallons · quarts · litres', cta: 'Calculate stain' },
   { slug: 'wallpaper', cat: 'indoor walls', meta: 'Strip method · rolls', cta: 'Calculate rolls' },
@@ -11,7 +21,7 @@ const cards = [
   { slug: 'concrete', cat: 'outdoor groundwork', meta: 'Cubic yards · bags', cta: 'Calculate concrete' },
 ];
 ---
-<Base title="Home Materials Calculators — Deck Stain, Wallpaper, Paver, Paint, Concrete" description={site.description}>
+<Base title="Home Materials Calculators — Deck Stain, Wallpaper, Paver, Paint, Concrete" description={site.description} schema={websiteSchema}>
 <section class="hero">
 <span class="eyebrow rise">Free · No sign-up · US &amp; UK</span>
 <h1 class="rise d1">How much material do you <em>actually</em> need?</h1>
@@ -83,10 +93,16 @@ const cards = [
 
 <section aria-labelledby="blog">
 <h2 id="blog">Latest from the blog</h2>
-<div class="card">
-<h3><a href="/blog/">Home materials guides</a></h3>
-<p>How much deck stain, the wallpaper strip method, and paver base and sand explained with worked examples.</p>
-<p><a class="cta-link" href="/blog/">Read the guides →</a></p>
+<div class="grid">
+{posts.map((p) => (
+<article class="card">
+<h3><a href={`/blog/${p.slug}/`}>{p.data.title}</a></h3>
+<p>{p.data.description}</p>
+<p class="small">{p.data.pubDate.toDateString()} · {p.data.author}</p>
+<p><a class="cta-link" href={`/blog/${p.slug}/`}>Read the guide →</a></p>
+</article>
+))}
 </div>
+<p><a class="cta-link" href="/blog/">All guides →</a></p>
 </section>
 </Base>

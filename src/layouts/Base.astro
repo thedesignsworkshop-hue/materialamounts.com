@@ -1,10 +1,23 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, type, breadcrumbs, schema, noSchema } = Astro.props;
 const pageTitle = title ? (title.includes(site.siteName) ? title : `${title} | ${site.siteName}`) : `${site.siteName} — ${site.tagline}`;
 const pageDesc = description || site.description;
 const url = canonical || Astro.url.href;
+const ogType = type || 'website';
+// Structured data: every page gets a WebPage node (except 404/admin, which
+// opt out with noSchema). Pages pass breadcrumbs and extra schema (FAQ,
+// Article, WebSite, HowTo) which are merged into one @graph block.
+const graph = [];
+if (!noSchema) {
+  graph.push({ "@type": "WebPage", "name": pageTitle, "description": pageDesc, "url": url, "isPartOf": { "@type": "WebSite", "name": site.siteName, "url": "https://materialamounts.com/" } });
+  if (breadcrumbs && breadcrumbs.length) {
+    graph.push({ "@type": "BreadcrumbList", "itemListElement": breadcrumbs.map((b, i) => ({ "@type": "ListItem", "position": i + 1, "name": b.name, "item": b.url })) });
+  }
+  if (schema) graph.push(...(Array.isArray(schema) ? schema : [schema]));
+}
+const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -16,9 +29,10 @@ const url = canonical || Astro.url.href;
 <link rel="canonical" href={url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDesc} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:url" content={url} />
 <meta property="og:site_name" content={site.siteName} />
+{!noSchema && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 {site.ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
 {site.ga4Id && <script define:vars={{ ga4Id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',ga4Id);</script>}
@@ -56,6 +70,7 @@ const url = canonical || Astro.url.href;
 <li><a href="/about/">About</a></li>
 <li><a href="/contact/">Contact</a></li>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>
+<li><a href="/terms/">Terms of Use</a></li>
 <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
 </ul>
 </div>

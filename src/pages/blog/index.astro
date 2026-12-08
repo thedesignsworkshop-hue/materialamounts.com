@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 ---
-<Base title="Blog — Home Materials Guides" description="Guides for deck stain, wallpaper, pavers, paint and concrete. Worked examples, formulas and shopping lists.">
+<Base title="Blog — Home Materials Guides" description="Guides for deck stain, wallpaper, pavers, paint and concrete. Worked examples, formulas and shopping lists." breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Blog", url: "https://materialamounts.com/blog/" }]}>
 <h1>Blog</h1>
 <p class="lede">Practical guides with worked examples. No fluff, just the numbers and how to use them.</p>
+<h2>Latest guides</h2>
 <div class="grid">
 {posts.map((p) => <article class="card"><h3><a href={`/blog/${p.slug}/`}>{p.data.title}</a></h3><p>{p.data.description}</p><p class="small">{p.data.pubDate.toDateString()} · {p.data.author}</p></article>)}
 </div>

@@ -10,7 +10,7 @@ const cards = [
   { slug: 'concrete', cat: 'outdoor groundwork', meta: 'Cubic yards · bags', blurb: 'Slab volume in cubic yards, 60 lb and 80 lb bags.' },
 ];
 ---
-<Base title="All Calculators" description="Free home materials calculators: deck stain, wallpaper, paver, paint and concrete. US imperial and UK metric.">
+<Base title="All Calculators — Deck Stain, Wallpaper, Paver, Paint, Concrete" description="Free home materials calculators: deck stain, wallpaper, paver, paint and concrete. Worked examples, shopping lists, US imperial and UK metric." breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }]}>
 <p class="breadcrumb"><a href="/">Home</a> / Calculators</p>
 <div class="page-head">
 <div class="icon-tile icon-concrete" style="background:linear-gradient(135deg,#0e4d2e,#157347)"><CalcIcon kind="concrete" /></div>
@@ -30,6 +30,7 @@ const cards = [
 <button class="cat-pill" type="button" data-cat="indoor" aria-pressed="false">Indoor &amp; walls</button>
 <button class="cat-pill" type="button" data-cat="groundwork" aria-pressed="false">Groundwork</button>
 </div>
+<h2>Browse all calculators</h2>
 <div class="grid">
 {cards.map((card) => (
 <article class="card calc-card" data-cat={card.cat} data-search={`${calcs[card.slug].title} ${card.blurb} ${card.meta} ${card.cat}`}>
