@@ -17,6 +17,8 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should 
 <div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your slab</h2>
+<p class="step-hint">Measure in feet, or tap UK above for metres. 4 in suits a patio, 6 in a driveway.</p>
 <div class="presets"><span class="lbl">Quick slab:</span>
 <button class="preset active" type="button" data-preset='{"l":"10","w":"10"}'>Patio 10 × 10 ft</button>
 <button class="preset" type="button" data-preset='{"l":"20","w":"12"}'>Driveway 20 × 12 ft</button>
@@ -28,6 +30,7 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should 
 </div>
 <div class="field"><label for="d">Depth (in)</label><select id="d"><option value="4">4 in — patio / path</option><option value="6">6 in — driveway</option><option value="3">3 in</option><option value="8">8 in</option></select></div>
 <p class="field-hint">Add 5–10% extra for uneven ground. Ready-mix delivery is usually cheaper for more than about 1 cubic yard.</p>
+</div>
 </form>
 <div class="results" aria-live="polite">
 <p class="result-eyebrow">Your shopping list</p>

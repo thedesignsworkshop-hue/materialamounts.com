@@ -36,6 +36,8 @@ const howto = {
 </div>
 <div class="calc-layout">
 <form class="calc" id="deck-form" onsubmit="return false">
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your deck</h2>
+<p class="step-hint">Measure in feet, or tap UK above for metres. Railings and steps are optional.</p>
 <div class="presets"><span class="lbl">Quick size:</span>
 <button class="preset" type="button" data-preset='{"length":"10","width":"10","railing":"0","steps":"2"}'>Small 10 × 10 ft</button>
 <button class="preset active" type="button" data-preset='{"length":"16","width":"12","railing":"20","steps":"3"}'>Medium 16 × 12 ft</button>
@@ -49,9 +51,13 @@ const howto = {
 <div class="field"><label for="railing">Railing length <span class="unit-len">ft</span> (0 if none)</label><input id="railing" type="number" min="0" step="0.01" value="20" data-slider="0:100:1" /></div>
 <div class="field"><label for="steps">Steps (0 if none)</label><input id="steps" type="number" min="0" step="1" value="3" data-slider="0:20:1" /></div>
 </div>
+</div>
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Surface &amp; coats</h2>
+<p class="step-hint">Rough wood drinks more stain. Two coats is the usual finish.</p>
 <div class="row">
 <div class="field"><label for="surface">Wood surface</label><select id="surface"><option value="300">Smooth — 300 sq ft / gallon</option><option value="200">Rough / weathered — 200 sq ft / gallon</option></select></div>
 <div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
+</div>
 </div>
 </form>
 <div class="results" aria-live="polite">

@@ -17,6 +17,8 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your area</h2>
+<p class="step-hint">Measure the patio or path in feet, or tap UK above for metres.</p>
 <div class="presets"><span class="lbl">Quick size:</span>
 <button class="preset active" type="button" data-preset='{"l":"12","w":"10"}'>Patio 12 × 10 ft</button>
 <button class="preset" type="button" data-preset='{"l":"20","w":"12"}'>Large patio 20 × 12 ft</button>
@@ -26,13 +28,20 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" /></div>
 <div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" /></div>
 </div>
+</div>
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Paver size</h2>
+<p class="step-hint">Check the paver label for its real size, including any joint gap.</p>
 <div class="row">
 <div class="field"><label for="pl">Paver length (in)</label><select id="pl"><option value="12">12 in</option><option value="9">9 in</option><option value="6">6 in</option><option value="8">8 in</option></select></div>
 <div class="field"><label for="pw">Paver width (in)</label><select id="pw"><option value="12">12 in</option><option value="6">6 in</option><option value="9">9 in</option><option value="8">8 in</option></select></div>
 </div>
+</div>
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">3</span> Waste &amp; base</h2>
+<p class="step-hint">Diagonal patterns and many cuts need the 10% waste option.</p>
 <div class="row">
 <div class="field"><label for="waste">Waste</label><select id="waste"><option value="5">5% — straight pattern</option><option value="10">10% — diagonal / cuts</option></select></div>
 <div class="field"><label for="base">Base depth (in)</label><select id="base"><option value="4">4 in — patio</option><option value="6">6 in — heavier use</option></select></div>
+</div>
 </div>
 </form>
 <div class="results" aria-live="polite">

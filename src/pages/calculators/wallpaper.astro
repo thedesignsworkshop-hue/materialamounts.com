@@ -17,6 +17,8 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <div class="toggle"><button id="btn-us" class="active" type="button">US — in / ft</button><button id="btn-uk" type="button">UK — cm / m</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your wall</h2>
+<p class="step-hint">One wall at a time is most accurate. For a whole room, add the wall widths together.</p>
 <div class="presets"><span class="lbl">Quick wall:</span>
 <button class="preset" type="button" data-preset='{"ww":"10","wh":"8","ded":"0","rep":"0","rw":"20.5","rl":"33"}'>Small 10 × 8 ft</button>
 <button class="preset active" type="button" data-preset='{"ww":"12","wh":"8","ded":"15","rep":"12","rw":"20.5","rl":"33"}'>Feature 12 × 8 ft</button>
@@ -30,9 +32,13 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <div class="field"><label for="ded">Doors and windows to deduct (sq ft, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
 <div class="field"><label for="rep">Pattern repeat (in, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" data-slider="0:24:1" /></div>
 </div>
+</div>
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Your roll</h2>
+<p class="step-hint">Check the roll label. A US roll is usually 20.5 in × 33 ft, a Euro roll 53 cm × 10.05 m.</p>
 <div class="row">
 <div class="field"><label for="rw">Roll width (in)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
 <div class="field"><label for="rl">Roll length (ft)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
+</div>
 </div>
 </form>
 <div class="results" aria-live="polite">

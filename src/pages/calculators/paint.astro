@@ -17,6 +17,8 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <div class="toggle"><button id="btn-us" class="active" type="button">US — ft / gallons</button><button id="btn-uk" type="button">UK — m / litres</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
+<div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your room</h2>
+<p class="step-hint">Add up the wall areas: each wall is length × height. Leave doors and windows in as spare, or deduct them.</p>
 <div class="presets"><span class="lbl">Quick room:</span>
 <button class="preset" type="button" data-preset='{"area":"250"}'>Small room · 250 sq ft</button>
 <button class="preset active" type="button" data-preset='{"area":"400"}'>Medium room · 400 sq ft</button>
@@ -27,6 +29,7 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
 </div>
 <p class="field-hint">Tip: measure each wall (length × height) and add the areas together. Deduct large windows and doors if you like, or leave them in as spare.</p>
+</div>
 </form>
 <div class="results" aria-live="polite">
 <p class="result-eyebrow">Your shopping list</p>
