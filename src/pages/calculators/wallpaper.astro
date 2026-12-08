@@ -1,38 +1,73 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.wallpaper;
 const faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many rolls of wallpaper do I need?","acceptedAnswer":{"@type":"Answer","text":"Use the strip method: divide wall width by roll width to get strips needed, divide roll length by strip length to get strips per roll, then divide strips needed by strips per roll. Add 10% spare."}},{"@type":"Question","name":"What is the wallpaper strip method?","acceptedAnswer":{"@type":"Answer","text":"Cut the wallpaper into vertical strips the height of the wall, plus pattern repeat and trim. Count how many strips fit in one roll, and how many strips the wall needs."}}]};
 ---
 <Base title={c.seoTitle} description={c.seoDescription}>
 <script type="application/ld+json" set:html={JSON.stringify(faq)} />
+<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Wallpaper</p>
+<div class="page-head">
+<div class="icon-tile icon-wallpaper"><CalcIcon kind="wallpaper" /></div>
+<div>
 <h1>Wallpaper Calculator</h1>
 <p class="lede">Strip method. Enter one wall at a time for best accuracy, or a whole room as total wall width.</p>
+</div>
+</div>
 <div class="toggle"><button id="btn-us" class="active" type="button">US — in / ft</button><button id="btn-uk" type="button">UK — cm / m</button></div>
+<div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
-<div class="row">
-<div><label for="ww">Wall width <span class="u">ft</span></label><input id="ww" type="number" min="0" step="0.01" value="12" /></div>
-<div><label for="wh">Wall height <span class="u">ft</span></label><input id="wh" type="number" min="0" step="0.01" value="8" /></div>
+<div class="presets"><span class="lbl">Quick wall:</span>
+<button class="preset" type="button" data-preset='{"ww":"10","wh":"8","ded":"0","rep":"0","rw":"20.5","rl":"33"}'>Small 10 × 8 ft</button>
+<button class="preset active" type="button" data-preset='{"ww":"12","wh":"8","ded":"15","rep":"12","rw":"20.5","rl":"33"}'>Feature 12 × 8 ft</button>
+<button class="preset" type="button" data-preset='{"ww":"15","wh":"9","ded":"20","rep":"12","rw":"20.5","rl":"33"}'>Large 15 × 9 ft</button>
 </div>
 <div class="row">
-<div><label for="ded">Doors and windows to deduct (sq ft, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
-<div><label for="rep">Pattern repeat (in, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" /></div>
+<div class="field"><label for="ww">Wall width <span class="u">ft</span></label><input id="ww" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" /></div>
+<div class="field"><label for="wh">Wall height <span class="u">ft</span></label><input id="wh" type="number" min="0" step="0.01" value="8" data-slider="0:15:0.5" /></div>
 </div>
 <div class="row">
-<div><label for="rw">Roll width (in)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
-<div><label for="rl">Roll length (ft)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
+<div class="field"><label for="ded">Doors and windows to deduct (sq ft, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
+<div class="field"><label for="rep">Pattern repeat (in, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" data-slider="0:24:1" /></div>
 </div>
-<div class="results" aria-live="polite"><p class="big" id="out">—</p><ul id="list"></ul></div>
+<div class="row">
+<div class="field"><label for="rw">Roll width (in)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
+<div class="field"><label for="rl">Roll length (ft)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
+</div>
 </form>
+<div class="results" aria-live="polite">
+<p class="result-eyebrow">Your shopping list</p>
+<div class="result-hero"><p class="big" id="out">—</p></div>
+<p class="result-sub">Strip method, with 10% spare included.</p>
+<div class="result-actions">
+<button class="btn amber small" type="button" data-copy="#out, #list">Copy results</button>
+<button class="btn secondary small" type="button" data-reset="">Reset</button>
+</div>
+<ul id="list" class="shop-list"></ul>
+</div>
+</div>
+<div class="content-card">
 <h2>Formula used</h2>
 <p>Strip length = wall height + pattern repeat + 4 in trim. Strips per roll = floor(roll length ÷ strip length). Strips needed = ceil(wall width ÷ roll width × 1.10 spare). Rolls = ceil(strips needed ÷ strips per roll). US roll: 20.5 in × 33 ft. Euro roll: 53 cm × 10.05 m.</p>
+</div>
+<div class="content-card">
 <h2>Worked example</h2>
 <p>Wall 12 ft wide × 8 ft high, 15 sq ft doors, repeat 12 in, US roll 20.5 in × 33 ft. Strip length = 8 ft + 12 in + 4 in = 9.33 ft. Strips per roll = floor(33 ÷ 9.33) = 3. Strips needed = ceil(144 ÷ 20.5 × 1.10) = 8. Rolls = ceil(8 ÷ 3) = 3 rolls.</p>
-<div class="faq"><h2>Frequently asked questions</h2>
+</div>
+<div class="faq content-card"><h2>Frequently asked questions</h2>
 <details><summary>What is the strip method?</summary><p>Cut wallpaper into vertical strips the height of the wall, plus repeat and trim. Count strips per roll and strips needed.</p></details>
 <details><summary>Should I add spare?</summary><p>Yes, 10% spare covers pattern matching, mistakes and future repairs.</p></details>
 <details><summary>Do I deduct doors and windows?</summary><p>Yes for area, but the strip count already covers it in most cases. Keep the deduction small, or enter 0 and use the spare.</p></details></div>
 <p class="small">Sources: standard US roll 20.5 in × 33 ft and Euro roll 53 cm × 10.05 m are common product sizes. Check your roll label, sizes vary by brand.</p>
+<div class="content-card">
+<h2>More calculators</h2>
+<div class="related">
+<a href="/calculators/paint/"><CalcIcon kind="paint" /> Paint Calculator <span>→</span></a>
+<a href="/calculators/deck-stain/"><CalcIcon kind="deck-stain" /> Deck Stain Calculator <span>→</span></a>
+<a href="/calculators/paver/"><CalcIcon kind="paver" /> Paver Calculator <span>→</span></a>
+</div>
+</div>
 <script>
 const $=id=>document.getElementById(id); let mode='us';
 function calc(){

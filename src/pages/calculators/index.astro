@@ -1,14 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CalcIcon from '../../components/CalcIcon.astro';
+import calcs from '../../data/calculators.json';
+const cards = [
+  { slug: 'deck-stain', cat: 'outdoor wood', meta: 'Gallons · quarts · litres', blurb: 'Deck, railings and stairs. Smooth or rough wood. Gallons, quarts and litres.' },
+  { slug: 'wallpaper', cat: 'indoor walls', meta: 'Strip method · rolls', blurb: 'Strip method, pattern repeat, doors and windows. Rolls needed.' },
+  { slug: 'paver', cat: 'outdoor groundwork', meta: 'Pavers · base · sand', blurb: 'Pavers, gravel base in tons, bedding sand and polymeric sand.' },
+  { slug: 'paint', cat: 'indoor walls', meta: 'Gallons · litres', blurb: 'Wall area and coats at 350 sq ft per gallon.' },
+  { slug: 'concrete', cat: 'outdoor groundwork', meta: 'Cubic yards · bags', blurb: 'Slab volume in cubic yards, 60 lb and 80 lb bags.' },
+];
 ---
 <Base title="All Calculators" description="Free home materials calculators: deck stain, wallpaper, paver, paint and concrete. US imperial and UK metric.">
+<p class="breadcrumb"><a href="/">Home</a> / Calculators</p>
+<div class="page-head">
+<div class="icon-tile icon-concrete" style="background:linear-gradient(135deg,#0e4d2e,#157347)"><CalcIcon kind="concrete" /></div>
+<div>
 <h1>All calculators</h1>
 <p class="lede">Free, mobile-friendly, no sign-up. Calculations run in your browser.</p>
-<div class="grid">
-<article class="card"><h3><a href="/calculators/deck-stain/">Deck Stain Calculator</a></h3><p>Deck, railings and stairs. Smooth or rough wood. Gallons, quarts and litres.</p></article>
-<article class="card"><h3><a href="/calculators/wallpaper/">Wallpaper Calculator</a></h3><p>Strip method, pattern repeat, doors and windows. Rolls needed.</p></article>
-<article class="card"><h3><a href="/calculators/paver/">Paver Calculator</a></h3><p>Pavers, gravel base in tons, bedding sand and polymeric sand.</p></article>
-<article class="card"><h3><a href="/calculators/paint/">Paint Calculator</a></h3><p>Wall area and coats at 350 sq ft per gallon.</p></article>
-<article class="card"><h3><a href="/calculators/concrete/">Concrete Calculator</a></h3><p>Slab volume in cubic yards, 60 lb and 80 lb bags.</p></article>
 </div>
+</div>
+<div class="searchbar" role="search" style="box-shadow:var(--shadow-sm);border:1px solid var(--line);margin-top:18px">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<label for="calc-search" style="position:absolute;left:-9999px">Search calculators</label>
+<input id="calc-search" type="search" placeholder="Search calculators…" autocomplete="off" />
+</div>
+<div class="cat-pills" role="group" aria-label="Filter calculators by category">
+<button class="cat-pill active" type="button" data-cat="all" aria-pressed="true">All projects</button>
+<button class="cat-pill" type="button" data-cat="outdoor" aria-pressed="false">Outdoor &amp; garden</button>
+<button class="cat-pill" type="button" data-cat="indoor" aria-pressed="false">Indoor &amp; walls</button>
+<button class="cat-pill" type="button" data-cat="groundwork" aria-pressed="false">Groundwork</button>
+</div>
+<div class="grid">
+{cards.map((card) => (
+<article class="card calc-card" data-cat={card.cat} data-search={`${calcs[card.slug].title} ${card.blurb} ${card.meta} ${card.cat}`}>
+<div class={`icon-tile icon-${card.slug}`}><CalcIcon kind={card.slug} /></div>
+<h3><a href={`/calculators/${card.slug}/`}>{calcs[card.slug].title}</a></h3>
+<p>{card.blurb}</p>
+<div class="chip-row"><span class="chip">{card.meta}</span></div>
+<p><a class="cta-link" href={`/calculators/${card.slug}/`}>Open calculator →</a></p>
+</article>
+))}
+</div>
+<p class="no-results" id="no-results">No calculator matches that search.</p>
 </Base>

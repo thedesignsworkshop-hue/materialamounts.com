@@ -25,15 +25,180 @@ const url = canonical || Astro.url.href;
 <slot name="head" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap nav">
-<a class="brand" href="/">{site.logoText.split(' ')[0]} <span>{site.logoText.split(' ').slice(1).join(' ')}</span></a>
-<nav class="main" aria-label="Main navigation">{site.nav.map((n) => <a href={n.url}>{n.label}</a>)}</nav>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">M</span>Material <span>Amounts</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" onclick="var n=document.getElementById('main-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+<nav class="main" id="main-nav" aria-label="Main navigation">{site.nav.map((n) => <a href={n.url}>{n.label}</a>)}<a class="cta" href="/calculators/">All calculators</a></nav>
 </div></header>
-<main><div class="wrap"><slot /></div></main>
+<main id="main"><div class="wrap"><slot /></div></main>
 <footer class="site"><div class="wrap">
-<p>{site.footerNote}</p>
-<p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a> · <a href="/blog/">Blog</a></p>
-<p class="small">© {new Date().getFullYear()} {site.siteName}. Estimates only. Check product labels before buying.</p>
+<div class="foot-grid">
+<div>
+<a class="brand" href="/"><span class="logo" aria-hidden="true">M</span>Material <span>Amounts</span></a>
+<p style="margin-top:12px">{site.footerNote}</p>
+<p class="small">Free calculators for home projects in the US and UK. No sign-up, calculations run in your browser.</p>
+</div>
+<div>
+<h3>Calculators</h3>
+<ul>
+<li><a href="/calculators/deck-stain/">Deck Stain Calculator</a></li>
+<li><a href="/calculators/wallpaper/">Wallpaper Calculator</a></li>
+<li><a href="/calculators/paver/">Paver Calculator</a></li>
+<li><a href="/calculators/paint/">Paint Calculator</a></li>
+<li><a href="/calculators/concrete/">Concrete Calculator</a></li>
+</ul>
+</div>
+<div>
+<h3>Site</h3>
+<ul>
+<li><a href="/blog/">Blog</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/privacy-policy/">Privacy Policy</a></li>
+<li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+</ul>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© {new Date().getFullYear()} {site.siteName}. Estimates only. Check product labels before buying.</span>
+<span><a href="/calculators/">All calculators</a> · <a href="/blog/">Guides</a></span>
+</div>
 </div></footer>
+<script is:inline>
+/* Shared UI enhancements — search, sliders, presets, copy, reset.
+   Calculator maths is untouched; it lives in each page's own script. */
+(function(){
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* --- homepage search + category filter --- */
+  var search = $('#calc-search');
+  var cards = $$('.calc-card');
+  var noResults = $('#no-results');
+  var activeCat = 'all';
+  function applyFilter(){
+    var q = search ? search.value.trim().toLowerCase() : '';
+    var shown = 0;
+    cards.forEach(function(card){
+      var hay = (card.getAttribute('data-search') || '').toLowerCase();
+      var cat = card.getAttribute('data-cat') || '';
+      var ok = (!q || hay.indexOf(q) !== -1) && (activeCat === 'all' || cat.split(' ').indexOf(activeCat) !== -1);
+      card.setAttribute('data-hidden', ok ? 'false' : 'true');
+      if (ok) shown++;
+    });
+    if (noResults) noResults.classList.toggle('show', cards.length > 0 && shown === 0);
+  }
+  if (search) search.addEventListener('input', applyFilter);
+  $$('.cat-pill').forEach(function(pill){
+    pill.addEventListener('click', function(){
+      $$('.cat-pill').forEach(function(p){ p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
+      pill.classList.add('active'); pill.setAttribute('aria-pressed','true');
+      activeCat = pill.getAttribute('data-cat') || 'all';
+      applyFilter();
+    });
+  });
+
+  /* --- sliders synced to number inputs --- */
+  function syncRange(range, input){
+    var v = parseFloat(input.value) || 0;
+    var max = parseFloat(range.max);
+    if (v > max) range.max = Math.ceil(v);
+    range.value = v;
+  }
+  $$('input[data-slider]').forEach(function(input){
+    var parts = (input.getAttribute('data-slider') || '').split(':');
+    var min = parts[0] || '0', max = parts[1] || '100', step = parts[2] || '1';
+    var range = document.createElement('input');
+    range.type = 'range'; range.min = min; range.max = max; range.step = step;
+    range.setAttribute('aria-label', (input.getAttribute('aria-label') || input.id || 'value') + ' slider');
+    range.className = 'field-slider';
+    input.parentNode.insertBefore(range, input.nextSibling);
+    var labels = document.createElement('div');
+    labels.className = 'range-labels';
+    labels.innerHTML = '<span>' + min + '</span><span>' + max + '</span>';
+    range.parentNode.insertBefore(labels, range.nextSibling);
+    syncRange(range, input);
+    range.addEventListener('input', function(){
+      input.value = range.value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    input.addEventListener('input', function(){ syncRange(range, input); });
+    input.addEventListener('change', function(){ syncRange(range, input); });
+  });
+  /* re-sync sliders after a unit toggle changes the values */
+  $$('.toggle button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setTimeout(function(){
+        $$('input[data-slider]').forEach(function(input){
+          var range = input.parentNode.querySelector('input[type="range"]');
+          if (range) syncRange(range, input);
+        });
+      }, 30);
+    });
+  });
+
+  /* --- presets: set named inputs, then recalculate --- */
+  $$('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var values = {};
+      try { values = JSON.parse(btn.getAttribute('data-preset') || '{}'); } catch(e) { values = {}; }
+      Object.keys(values).forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) { el.value = values[id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      $$('[data-preset]').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  /* --- copy results --- */
+  $$('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sel = btn.getAttribute('data-copy') || '';
+      var text = sel.split(',').map(function(s){
+        var el = document.querySelector(s.trim());
+        return el ? el.innerText.trim() : '';
+      }).filter(Boolean).join('\n');
+      var done = function(){
+        var orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+      function fallbackCopy(t){
+        var ta = document.createElement('textarea');
+        ta.value = t; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* --- reset form to its loaded defaults --- */
+  $$('form.calc').forEach(function(form){
+    var fields = $$('input, select, textarea', form);
+    var defaults = {};
+    fields.forEach(function(f){ if (f.id) defaults[f.id] = f.value; });
+    var usBtn = document.getElementById('btn-us');
+    $$('[data-reset]').forEach(function(btn){
+      if (btn.getAttribute('data-reset') !== form.id && btn.getAttribute('data-reset') !== '') return;
+      btn.addEventListener('click', function(){
+        if (usBtn && !usBtn.classList.contains('active')) { usBtn.click(); }
+        fields.forEach(function(f){
+          if (f.id && defaults[f.id] !== undefined) {
+            f.value = defaults[f.id];
+            f.dispatchEvent(new Event('input', { bubbles: true }));
+            f.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+        $$('[data-preset]').forEach(function(b){ b.classList.remove('active'); });
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs['deck-stain'];
 const faq = {
@@ -24,44 +25,75 @@ const howto = {
 <Base title={c.seoTitle} description={c.seoDescription}>
 <script type="application/ld+json" set:html={JSON.stringify(faq)} />
 <script type="application/ld+json" set:html={JSON.stringify(howto)} />
+<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Deck Stain</p>
+<div class="page-head">
+<div class="icon-tile icon-deck"><CalcIcon kind="deck-stain" /></div>
+<div>
 <h1>Deck Stain Calculator</h1>
 <p class="lede">How much deck stain do you need? Enter your deck, railings and stairs. The calculator adds 10% waste.</p>
+</div>
+</div>
 <div class="toggle" role="group" aria-label="Units">
 <button id="btn-us" class="active" type="button">US — ft / gallons</button>
 <button id="btn-uk" type="button">UK — m / litres</button>
 </div>
+<div class="calc-layout">
 <form class="calc" id="deck-form" onsubmit="return false">
-<div class="row">
-<div><label for="length">Deck length <span class="unit-len">ft</span></label><input id="length" type="number" min="0" step="0.01" value="16" /></div>
-<div><label for="width">Deck width <span class="unit-len">ft</span></label><input id="width" type="number" min="0" step="0.01" value="12" /></div>
+<div class="presets"><span class="lbl">Quick size:</span>
+<button class="preset" type="button" data-preset='{"length":"10","width":"10","railing":"0","steps":"2"}'>Small 10 × 10 ft</button>
+<button class="preset active" type="button" data-preset='{"length":"16","width":"12","railing":"20","steps":"3"}'>Medium 16 × 12 ft</button>
+<button class="preset" type="button" data-preset='{"length":"20","width":"16","railing":"30","steps":"4"}'>Large 20 × 16 ft</button>
 </div>
 <div class="row">
-<div><label for="railing">Railing length <span class="unit-len">ft</span> (0 if none)</label><input id="railing" type="number" min="0" step="0.01" value="20" /></div>
-<div><label for="steps">Steps (0 if none)</label><input id="steps" type="number" min="0" step="1" value="3" /></div>
+<div class="field"><label for="length">Deck length <span class="unit-len">ft</span></label><input id="length" type="number" min="0" step="0.01" value="16" data-slider="0:40:0.5" /></div>
+<div class="field"><label for="width">Deck width <span class="unit-len">ft</span></label><input id="width" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" /></div>
 </div>
 <div class="row">
-<div><label for="surface">Wood surface</label><select id="surface"><option value="300">Smooth — 300 sq ft / gallon</option><option value="200">Rough / weathered — 200 sq ft / gallon</option></select></div>
-<div><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
+<div class="field"><label for="railing">Railing length <span class="unit-len">ft</span> (0 if none)</label><input id="railing" type="number" min="0" step="0.01" value="20" data-slider="0:100:1" /></div>
+<div class="field"><label for="steps">Steps (0 if none)</label><input id="steps" type="number" min="0" step="1" value="3" data-slider="0:20:1" /></div>
 </div>
-<div class="results" aria-live="polite">
-<p class="big" id="out-gallons">—</p>
-<ul id="out-list"></ul>
-<p class="hint" id="out-area"></p>
+<div class="row">
+<div class="field"><label for="surface">Wood surface</label><select id="surface"><option value="300">Smooth — 300 sq ft / gallon</option><option value="200">Rough / weathered — 200 sq ft / gallon</option></select></div>
+<div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
 </div>
 </form>
+<div class="results" aria-live="polite">
+<p class="result-eyebrow">Your shopping list</p>
+<div class="result-hero"><p class="big" id="out-gallons">—</p></div>
+<p class="result-sub">Rounded up to whole cans, with 10% waste included.</p>
+<div class="result-actions">
+<button class="btn amber small" type="button" data-copy="#out-gallons, #out-list">Copy results</button>
+<button class="btn secondary small" type="button" data-reset="">Reset</button>
+</div>
+<ul id="out-list" class="shop-list"></ul>
+<p class="hint" id="out-area"></p>
+</div>
+</div>
+<div class="content-card">
 <h2>Formula used</h2>
 <p>Total area = deck length × width + railing length × 2.5 sq ft per ft + steps × 4 sq ft per step. Gallons = total area ÷ coverage × coats × 1.10 for 10% waste. 1 gallon = 4 quarts = 3.79 litres. Railing and step allowances are stated estimates, not a product claim.</p>
+</div>
+<div class="content-card">
 <h2>Worked example</h2>
 <p>A 16 ft × 12 ft deck is 192 sq ft. Add 20 ft of railing (50 sq ft) and 3 steps (12 sq ft) = 254 sq ft. Smooth wood, 2 coats: 254 ÷ 300 × 2 × 1.10 = 1.86 gallons. Buy 2 gallons.</p>
 <p>Same deck, rough wood, 2 coats: 254 ÷ 200 × 2 × 1.10 = 2.79 gallons. Buy 3 gallons.</p>
 <h2>How to use the result</h2>
 <p>Buy full gallons where possible. A part gallon is hard to store and colour can vary between batches, so round up. Keep the spare for touch-ups.</p>
-<div class="faq"><h2>Frequently asked questions</h2>
+</div>
+<div class="faq content-card"><h2>Frequently asked questions</h2>
 <details><summary>How much deck stain for a 12×12 deck?</summary><p>144 sq ft. Smooth wood, one coat: about 0.53 gallons with waste. Buy 1 gallon. Two coats, rough wood: about 1.58 gallons. Buy 2 gallons.</p></details>
 <details><summary>Does rough wood use more stain?</summary><p>Yes. Use 200 sq ft per gallon for rough or weathered wood, 300 for smooth wood.</p></details>
 <details><summary>Do I need a second coat?</summary><p>Often yes, for colour and protection. Follow the product label for drying time.</p></details>
 </div>
 <p class="small">Sources: coverage ranges are standard product-label ranges for deck stain (smooth 250–350 sq ft/gal, rough 150–250 sq ft/gal). This page uses 300 and 200 as mid-range defaults. Check your tin.</p>
+<div class="content-card">
+<h2>More calculators</h2>
+<div class="related">
+<a href="/calculators/paint/"><CalcIcon kind="paint" /> Paint Calculator <span>→</span></a>
+<a href="/calculators/paver/"><CalcIcon kind="paver" /> Paver Calculator <span>→</span></a>
+<a href="/calculators/concrete/"><CalcIcon kind="concrete" /> Concrete Calculator <span>→</span></a>
+</div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 let mode='us';

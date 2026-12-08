@@ -1,25 +1,61 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.concrete;
 ---
 <Base title={c.seoTitle} description={c.seoDescription}>
+<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Concrete</p>
+<div class="page-head">
+<div class="icon-tile icon-concrete"><CalcIcon kind="concrete" /></div>
+<div>
 <h1>Concrete Calculator</h1>
 <p class="lede">Slab volume in cubic yards, plus 60 lb and 80 lb bags.</p>
-<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
-<form class="calc" id="f" onsubmit="return false">
-<div class="row">
-<div><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="10" /></div>
-<div><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" /></div>
 </div>
-<div><label for="d">Depth (in)</label><select id="d"><option value="4">4 in — patio / path</option><option value="6">6 in — driveway</option><option value="3">3 in</option><option value="8">8 in</option></select></div>
-<div class="results" aria-live="polite"><p class="big" id="out">—</p><ul id="list"></ul></div>
+</div>
+<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
+<div class="calc-layout">
+<form class="calc" id="f" onsubmit="return false">
+<div class="presets"><span class="lbl">Quick slab:</span>
+<button class="preset active" type="button" data-preset='{"l":"10","w":"10"}'>Patio 10 × 10 ft</button>
+<button class="preset" type="button" data-preset='{"l":"20","w":"12"}'>Driveway 20 × 12 ft</button>
+<button class="preset" type="button" data-preset='{"l":"10","w":"4"}'>Path 10 × 4 ft</button>
+</div>
+<div class="row">
+<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" /></div>
+<div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" /></div>
+</div>
+<div class="field"><label for="d">Depth (in)</label><select id="d"><option value="4">4 in — patio / path</option><option value="6">6 in — driveway</option><option value="3">3 in</option><option value="8">8 in</option></select></div>
+<p class="field-hint">Add 5–10% extra for uneven ground. Ready-mix delivery is usually cheaper for more than about 1 cubic yard.</p>
 </form>
+<div class="results" aria-live="polite">
+<p class="result-eyebrow">Your shopping list</p>
+<div class="result-hero"><p class="big" id="out">—</p></div>
+<p class="result-sub">Volume, plus bag counts for both common bag sizes.</p>
+<div class="result-actions">
+<button class="btn amber small" type="button" data-copy="#out, #list">Copy results</button>
+<button class="btn secondary small" type="button" data-reset="">Reset</button>
+</div>
+<ul id="list" class="shop-list"></ul>
+</div>
+</div>
+<div class="content-card">
 <h2>Formula used</h2>
 <p>Cubic feet = length × width × depth ÷ 12. Cubic yards = cubic feet ÷ 27. A 60 lb bag yields about 0.45 cu ft, an 80 lb bag about 0.6 cu ft. Add 5–10% extra for uneven ground.</p>
+</div>
+<div class="content-card">
 <h2>Worked example</h2>
 <p>Slab 10 ft × 10 ft × 4 in: 10 × 10 × 4 ÷ 12 = 33.33 cu ft = 1.23 cu yd. Bags: ceil(33.33 ÷ 0.45) = 75 × 60 lb bags, or ceil(33.33 ÷ 0.6) = 56 × 80 lb bags.</p>
 <p class="small">Sources: bag yields are standard manufacturer figures for ready-mix concrete bags. Ready-mix delivery is usually cheaper for more than about 1 cubic yard.</p>
+</div>
+<div class="content-card">
+<h2>More calculators</h2>
+<div class="related">
+<a href="/calculators/paver/"><CalcIcon kind="paver" /> Paver Calculator <span>→</span></a>
+<a href="/calculators/deck-stain/"><CalcIcon kind="deck-stain" /> Deck Stain Calculator <span>→</span></a>
+<a href="/calculators/paint/"><CalcIcon kind="paint" /> Paint Calculator <span>→</span></a>
+</div>
+</div>
 <script>
 const $=id=>document.getElementById(id); let mode='us';
 function calc(){let L=parseFloat($('l').value)||0,W=parseFloat($('w').value)||0; if(mode==='uk'){L=L/0.3048;W=W/0.3048;} const d=parseFloat($('d').value), cu=L*W*d/12, yd=cu/27; $('out').textContent='Buy: '+yd.toFixed(2)+' cubic yards'; $('list').innerHTML='<li>Volume: '+cu.toFixed(1)+' cu ft ('+(cu*0.0283168).toFixed(2)+' cu m)</li><li>60 lb bags: '+Math.ceil(cu/0.45)+' · 80 lb bags: '+Math.ceil(cu/0.6)+'</li><li>Depth: '+d+' in</li>';}

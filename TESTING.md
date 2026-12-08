@@ -1,5 +1,19 @@
 # Testing — Material Amounts
 
+## UI/UX redesign (9 Dec 2026, local only — NOT pushed or deployed)
+- Full premium redesign, plain CSS + vanilla JS, no new dependencies. Files changed:
+  `src/styles/global.css` (new design system), `src/layouts/Base.astro` (header/footer, shared UI script: search, sliders, presets, copy, reset),
+  `src/components/CalcIcon.astro` (new, inline SVG icons), `src/pages/index.astro` (hero, search, category pills, cards),
+  `src/pages/calculators/index.astro` (search, pills, icon cards), all 5 calculator pages (new layout, sliders, presets, copy/reset, dark results panel, shopping list, related calculators).
+- Formulas, field IDs, defaults, SEO titles/descriptions, headings, URLs, blog content and JSON-LD are unchanged. `calculators.mjs` untouched.
+- `public/admin/` untouched (index.html still @sveltia/cms@5.6.7, config.yml base_url still the auth Worker URL).
+- Build: `npm run build` passed, 16 pages, dist 304K.
+- Formula tests (src/lib/calculators.mjs, documented samples): all 24 checks PASS — deck 1.86 / 0.79 gal, wallpaper 3 / 3 rolls, paver 126 / 704, paint 2.51 / 0.79 gal, concrete 1.23 / 4.44 cu yd, 75/56 and 267/200 bags.
+- Page-script tests (Node DOM-stub harness, /tmp/test-pages.cjs, run against built dist HTML): ALL PASS — defaults, UK toggles (deck 7.1 litres, paint 9.5 litres), sliders, presets, reset, copy handler, homepage search (paint → 1 card) and category filter (indoor → 2 cards).
+- Link check: 399 internal links in dist, none missing. All pages have title + meta description (admin has none, by design, noindex). No emoji, no old sveltia-cms@0.66.1 anywhere. Breakpoints 900/760/640px + prefers-reduced-motion.
+- Known behaviour kept from the original code: US/UK toggles on wallpaper/paver/paint/concrete reset values to fixed defaults; deck toggle converts values, so repeated toggles accumulate small rounding (e.g. 16 ft → 4.88 m → 16.01 ft). Slider max extends if a typed value exceeds it.
+- Not tested in a live browser (subagent has no browser task); main agent should do a visual check before publishing.
+
 Tested 9 Dec 2026, local build. Run: `npm install && npm run build` — **passed, 16 pages built in 2.59s** (after fixing 3 import-path errors: 404, calculators, blog slug — all `../../` vs `../../../`).
 
 Build output (`dist/`): home, /calculators/ (index + 5 calculators), /blog/ (index + 3 posts), /about/, /contact/, /privacy-policy/, /affiliate-disclosure/, /404.html, /admin/index.html, /admin/config.yml, /robots.txt, /ads.txt, /favicon.svg, /sitemap-index.xml + /sitemap-0.xml. Total dist size 192K.
