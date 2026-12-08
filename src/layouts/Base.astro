@@ -143,12 +143,19 @@ const url = canonical || Astro.url.href;
     btn.addEventListener('click', function(){
       var values = {};
       try { values = JSON.parse(btn.getAttribute('data-preset') || '{}'); } catch(e) { values = {}; }
-      Object.keys(values).forEach(function(id){
-        var el = document.getElementById(id);
-        if (el) { el.value = values[id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
-      });
-      $$('[data-preset]').forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
+      /* Preset values are in US units (ft). If the calculator is in UK
+         mode, switch back to US first so they are not read as metres. */
+      var usBtn = document.getElementById('btn-us');
+      var apply = function(){
+        Object.keys(values).forEach(function(id){
+          var el = document.getElementById(id);
+          if (el) { el.value = values[id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+        });
+        $$('[data-preset]').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+      };
+      if (usBtn && !usBtn.classList.contains('active')) { usBtn.click(); setTimeout(apply, 40); }
+      else { apply(); }
     });
   });
 

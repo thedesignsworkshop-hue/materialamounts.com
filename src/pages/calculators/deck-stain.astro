@@ -97,21 +97,39 @@ const howto = {
 <script>
 const $=id=>document.getElementById(id);
 let mode='us';
+const LEN_IDS=['length','width','railing'];
+// Canonical lengths, stored once in feet from the page's US defaults.
+// Displayed values are only a 2dp presentation of these. Every toggle
+// converts from these stored values, and toggling back to US restores
+// them exactly, so repeated toggling can never drift the result.
+const ft={};
+LEN_IDS.forEach(id=>{ ft[id]=parseFloat($(id).value)||0; });
+function fmtFt(v){ return v.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
 function calc(){
-  const L=parseFloat($('length').value)||0, W=parseFloat($('width').value)||0;
-  const R=parseFloat($('railing').value)||0, S=parseFloat($('steps').value)||0;
+  const S=parseFloat($('steps').value)||0;
   const cov=parseFloat($('surface').value), coats=parseFloat($('coats').value);
-  const lenFt = mode==='us'? L : L/0.3048, widFt = mode==='us'? W : W/0.3048, railFt = mode==='us'? R : R/0.3048;
-  const deck=lenFt*widFt, rail=railFt*2.5, stair=S*4, total=deck+rail+stair;
+  const deck=ft.length*ft.width, rail=ft.railing*2.5, stair=S*4, total=deck+rail+stair;
   const gal=total/cov*coats*1.10, litres=gal*3.78541;
-  const main = mode==='us' ? gal.toFixed(2)+' gallons' : litres.toFixed(1)+' litres';
-  $('out-gallons').textContent='Buy: '+main+' ('+Math.ceil(gal)+' gallon can'+(Math.ceil(gal)>1?'s':'')+')';
-  $('out-list').innerHTML='<li>Total area: '+total.toFixed(0)+' sq ft ('+(total*0.092903).toFixed(1)+' sq m)</li><li>Deck: '+deck.toFixed(0)+' sq ft · Railings: '+rail.toFixed(0)+' sq ft · Steps: '+stair.toFixed(0)+' sq ft</li><li>Exact amount: '+gal.toFixed(2)+' gallons / '+litres.toFixed(1)+' litres / '+(gal*4).toFixed(1)+' quarts</li><li>Coats: '+coats+' · Coverage: '+cov+' sq ft/gal · Waste: 10%</li>';
+  const cans=Math.ceil(gal), canWord=cans>1?'s':'';
+  if(mode==='us'){
+    $('out-gallons').textContent='Buy: '+gal.toFixed(2)+' gallons ('+cans+' gallon can'+canWord+')';
+    $('out-list').innerHTML='<li>Total area: '+total.toFixed(0)+' sq ft ('+(total*0.092903).toFixed(1)+' sq m)</li><li>Deck: '+deck.toFixed(0)+' sq ft · Railings: '+rail.toFixed(0)+' sq ft · Steps: '+stair.toFixed(0)+' sq ft</li><li>Exact amount: '+gal.toFixed(2)+' gallons / '+litres.toFixed(1)+' litres / '+(gal*4).toFixed(1)+' quarts</li><li>Coats: '+coats+' · Coverage: '+cov+' sq ft/gal · Waste: 10%</li>';
+  } else {
+    const sqm=a=>(a*0.092903).toFixed(1);
+    $('out-gallons').textContent='Buy: '+litres.toFixed(1)+' litres ('+cans+' approx gallon can'+canWord+')';
+    $('out-list').innerHTML='<li>Total area: '+sqm(total)+' sq m ('+total.toFixed(0)+' sq ft)</li><li>Deck: '+sqm(deck)+' sq m ('+deck.toFixed(0)+' sq ft) · Railings: '+sqm(rail)+' sq m ('+rail.toFixed(0)+' sq ft) · Steps: '+sqm(stair)+' sq m ('+stair.toFixed(0)+' sq ft)</li><li>Exact amount: '+gal.toFixed(2)+' gallons / '+litres.toFixed(1)+' litres / '+(gal*4).toFixed(1)+' quarts</li><li>Coats: '+coats+' · Coverage: '+cov+' sq ft/gal ('+(cov*0.092903/3.78541).toFixed(1)+' sq m/L) · Waste: 10%</li>';
+  }
   $('out-area').textContent='Formula: total area ÷ coverage × coats × 1.10 waste.';
 }
-document.querySelectorAll('#deck-form input,#deck-form select').forEach(el=>el.addEventListener('input',calc));
-$('btn-us').addEventListener('click',()=>{if(mode!=='us'){['length','width','railing'].forEach(id=>{const e=$(id);e.value=(parseFloat(e.value||0)/0.3048).toFixed(2)});mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='ft');calc();}});
-$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){['length','width','railing'].forEach(id=>{const e=$(id);e.value=(parseFloat(e.value||0)*0.3048).toFixed(2)});mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='m');calc();}});
+document.querySelectorAll('#deck-form input,#deck-form select').forEach(el=>el.addEventListener('input',()=>{
+  // Only the field the user actually edited updates its stored foot value,
+  // so changing coats/steps in UK mode never re-derives lengths from the
+  // rounded metric display. A metric edit stores m / 0.3048 unrounded.
+  if(LEN_IDS.includes(el.id)){ const v=parseFloat(el.value)||0; ft[el.id]= mode==='us' ? v : v/0.3048; }
+  calc();
+}));
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';LEN_IDS.forEach(id=>{$(id).value=fmtFt(ft[id]);});$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='ft');calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';LEN_IDS.forEach(id=>{$(id).value=(ft[id]*0.3048).toFixed(2);});$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='m');calc();}});
 calc();
 </script>
 </Base>
