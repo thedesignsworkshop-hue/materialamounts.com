@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import calcs from '../../data/calculators.json';
+const c = calcs['deck-stain'];
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How much deck stain do I need for a 12x12 deck?","acceptedAnswer":{"@type":"Answer","text":"A 12 ft by 12 ft deck is 144 sq ft. At 300 sq ft per gallon for smooth wood, one coat needs about 0.48 gallons before waste, so about 0.53 gallons with 10% waste. Buy 1 gallon. For rough wood at 200 sq ft per gallon, buy 1 gallon for one coat and 2 gallons for two coats."}},
+    {"@type":"Question","name":"Does rough wood use more stain?","acceptedAnswer":{"@type":"Answer","text":"Yes. Rough or weathered wood absorbs more. Use 200 sq ft per gallon for rough wood and 300 sq ft per gallon for smooth wood. These are standard label ranges; check your product label."}},
+    {"@type":"Question","name":"Do I need a second coat?","acceptedAnswer":{"@type":"Answer","text":"Many stains need two coats for full colour and protection, especially on new or weathered wood. The calculator doubles the amount for two coats. Follow the product instructions for drying time between coats."}}
+  ]
+};
+const howto = {
+  "@context":"https://schema.org","@type":"HowTo","name":"How to calculate deck stain",
+  "step":[
+    {"@type":"HowToStep","text":"Measure deck length and width in feet."},
+    {"@type":"HowToStep","text":"Measure railing length in feet and count steps."},
+    {"@type":"HowToStep","text":"Choose smooth (300 sq ft/gal) or rough (200 sq ft/gal) wood."},
+    {"@type":"HowToStep","text":"Choose one or two coats. Add 10% waste and buy that amount."}
+  ]
+};
+---
+<Base title={c.seoTitle} description={c.seoDescription}>
+<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+<script type="application/ld+json" set:html={JSON.stringify(howto)} />
+<h1>Deck Stain Calculator</h1>
+<p class="lede">How much deck stain do you need? Enter your deck, railings and stairs. The calculator adds 10% waste.</p>
+<div class="toggle" role="group" aria-label="Units">
+<button id="btn-us" class="active" type="button">US — ft / gallons</button>
+<button id="btn-uk" type="button">UK — m / litres</button>
+</div>
+<form class="calc" id="deck-form" onsubmit="return false">
+<div class="row">
+<div><label for="length">Deck length <span class="unit-len">ft</span></label><input id="length" type="number" min="0" step="0.01" value="16" /></div>
+<div><label for="width">Deck width <span class="unit-len">ft</span></label><input id="width" type="number" min="0" step="0.01" value="12" /></div>
+</div>
+<div class="row">
+<div><label for="railing">Railing length <span class="unit-len">ft</span> (0 if none)</label><input id="railing" type="number" min="0" step="0.01" value="20" /></div>
+<div><label for="steps">Steps (0 if none)</label><input id="steps" type="number" min="0" step="1" value="3" /></div>
+</div>
+<div class="row">
+<div><label for="surface">Wood surface</label><select id="surface"><option value="300">Smooth — 300 sq ft / gallon</option><option value="200">Rough / weathered — 200 sq ft / gallon</option></select></div>
+<div><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
+</div>
+<div class="results" aria-live="polite">
+<p class="big" id="out-gallons">—</p>
+<ul id="out-list"></ul>
+<p class="hint" id="out-area"></p>
+</div>
+</form>
+<h2>Formula used</h2>
+<p>Total area = deck length × width + railing length × 2.5 sq ft per ft + steps × 4 sq ft per step. Gallons = total area ÷ coverage × coats × 1.10 for 10% waste. 1 gallon = 4 quarts = 3.79 litres. Railing and step allowances are stated estimates, not a product claim.</p>
+<h2>Worked example</h2>
+<p>A 16 ft × 12 ft deck is 192 sq ft. Add 20 ft of railing (50 sq ft) and 3 steps (12 sq ft) = 254 sq ft. Smooth wood, 2 coats: 254 ÷ 300 × 2 × 1.10 = 1.86 gallons. Buy 2 gallons.</p>
+<p>Same deck, rough wood, 2 coats: 254 ÷ 200 × 2 × 1.10 = 2.79 gallons. Buy 3 gallons.</p>
+<h2>How to use the result</h2>
+<p>Buy full gallons where possible. A part gallon is hard to store and colour can vary between batches, so round up. Keep the spare for touch-ups.</p>
+<div class="faq"><h2>Frequently asked questions</h2>
+<details><summary>How much deck stain for a 12×12 deck?</summary><p>144 sq ft. Smooth wood, one coat: about 0.53 gallons with waste. Buy 1 gallon. Two coats, rough wood: about 1.58 gallons. Buy 2 gallons.</p></details>
+<details><summary>Does rough wood use more stain?</summary><p>Yes. Use 200 sq ft per gallon for rough or weathered wood, 300 for smooth wood.</p></details>
+<details><summary>Do I need a second coat?</summary><p>Often yes, for colour and protection. Follow the product label for drying time.</p></details>
+</div>
+<p class="small">Sources: coverage ranges are standard product-label ranges for deck stain (smooth 250–350 sq ft/gal, rough 150–250 sq ft/gal). This page uses 300 and 200 as mid-range defaults. Check your tin.</p>
+<script>
+const $=id=>document.getElementById(id);
+let mode='us';
+function calc(){
+  const L=parseFloat($('length').value)||0, W=parseFloat($('width').value)||0;
+  const R=parseFloat($('railing').value)||0, S=parseFloat($('steps').value)||0;
+  const cov=parseFloat($('surface').value), coats=parseFloat($('coats').value);
+  const lenFt = mode==='us'? L : L/0.3048, widFt = mode==='us'? W : W/0.3048, railFt = mode==='us'? R : R/0.3048;
+  const deck=lenFt*widFt, rail=railFt*2.5, stair=S*4, total=deck+rail+stair;
+  const gal=total/cov*coats*1.10, litres=gal*3.78541;
+  const main = mode==='us' ? gal.toFixed(2)+' gallons' : litres.toFixed(1)+' litres';
+  $('out-gallons').textContent='Buy: '+main+' ('+Math.ceil(gal)+' gallon can'+(Math.ceil(gal)>1?'s':'')+')';
+  $('out-list').innerHTML='<li>Total area: '+total.toFixed(0)+' sq ft ('+(total*0.092903).toFixed(1)+' sq m)</li><li>Deck: '+deck.toFixed(0)+' sq ft · Railings: '+rail.toFixed(0)+' sq ft · Steps: '+stair.toFixed(0)+' sq ft</li><li>Exact amount: '+gal.toFixed(2)+' gallons / '+litres.toFixed(1)+' litres / '+(gal*4).toFixed(1)+' quarts</li><li>Coats: '+coats+' · Coverage: '+cov+' sq ft/gal · Waste: 10%</li>';
+  $('out-area').textContent='Formula: total area ÷ coverage × coats × 1.10 waste.';
+}
+document.querySelectorAll('#deck-form input,#deck-form select').forEach(el=>el.addEventListener('input',calc));
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){['length','width','railing'].forEach(id=>{const e=$(id);e.value=(parseFloat(e.value||0)/0.3048).toFixed(2)});mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='ft');calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){['length','width','railing'].forEach(id=>{const e=$(id);e.value=(parseFloat(e.value||0)*0.3048).toFixed(2)});mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');document.querySelectorAll('.unit-len').forEach(e=>e.textContent='m');calc();}});
+calc();
+</script>
+</Base>

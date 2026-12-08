@@ -1,0 +1,113 @@
+backend:
+  name: github
+  repo: thedesignsworkshop-hue/materialamounts.com
+  branch: main
+  # Replace __WORKER_URL__ with your deployed Cloudflare Worker URL, e.g. https://materialamounts-auth.YOUR-SUBDOMAIN.workers.dev
+  # See auth-worker/README.md. Do NOT put a client secret in this file.
+  base_url: __WORKER_URL__
+  auth_endpoint: auth
+  cms_label_prefix: '[cms] '
+
+local_backend: true
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://materialamounts.com
+display_url: https://materialamounts.com
+logo_url: /favicon.svg
+locale: en
+
+collections:
+  - name: blog
+    label: Blog posts
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: SEO description, widget: text, hint: 'Keep under 160 characters.' }
+      - { name: pubDate, label: Publish date, widget: datetime }
+      - { name: author, label: Author, widget: string, default: 'Material Amounts' }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Body, widget: markdown }
+  - name: pages
+    label: Pages
+    folder: src/content/pages
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: SEO description, widget: text }
+      - { name: body, label: Body, widget: markdown }
+  - name: calculators
+    label: Calculators
+    files:
+      - name: calculators
+        label: Calculator settings
+        file: src/data/calculators.json
+        fields:
+          - name: deck-stain
+            label: Deck stain
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: seoTitle, label: SEO title, widget: string }
+              - { name: seoDescription, label: SEO description, widget: text }
+              - { name: coverageSmoothSqFtPerGal, label: 'Coverage, smooth wood (sq ft / gal)', widget: number }
+              - { name: coverageRoughSqFtPerGal, label: 'Coverage, rough wood (sq ft / gal)', widget: number }
+              - { name: wastePercent, label: 'Waste (%)', widget: number }
+          - name: wallpaper
+            label: Wallpaper
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: seoTitle, label: SEO title, widget: string }
+              - { name: seoDescription, label: SEO description, widget: text }
+              - { name: rollWidthInUS, label: 'Roll width, US (in)', widget: number }
+              - { name: rollLengthFtUS, label: 'Roll length, US (ft)', widget: number }
+              - { name: rollWidthCmEU, label: 'Roll width, EU (cm)', widget: number }
+              - { name: rollLengthMEU, label: 'Roll length, EU (m)', widget: number }
+              - { name: sparePercent, label: 'Spare (%)', widget: number }
+          - name: paver
+            label: Paver
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: seoTitle, label: SEO title, widget: string }
+              - { name: seoDescription, label: SEO description, widget: text }
+              - { name: baseDepthIn, label: 'Base depth (in)', widget: number }
+              - { name: beddingSandDepthIn, label: 'Bedding sand (in)', widget: number }
+              - { name: wastePercent, label: 'Waste (%)', widget: number }
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site settings
+        file: src/data/site.json
+        fields:
+          - { name: siteName, label: Site name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: description, label: Site description, widget: text }
+          - { name: logoText, label: Logo text, widget: string }
+          - { name: ga4Id, label: 'Google Analytics 4 ID (leave blank until set up)', widget: string, required: false }
+          - { name: adsenseClient, label: 'AdSense client ID, e.g. ca-pub-... (leave blank until approved)', widget: string, required: false }
+          - { name: footerNote, label: Footer note, widget: text }
+      - name: ads
+        label: Ads
+        file: src/data/ads.json
+        fields:
+          - { name: enabled, label: Ads enabled, widget: boolean, default: false }
+          - { name: note, label: Note, widget: text, required: false }
+      - name: affiliates
+        label: Affiliate links
+        file: src/data/affiliates.json
+        fields:
+          - name: links
+            label: Affiliate links
+            widget: list
+            fields:
+              - { name: retailer, label: Retailer, widget: string }
+              - { name: label, label: Link label, widget: string }
+              - { name: url, label: URL, widget: string }
+              - { name: calculator, label: Calculator, widget: string, required: false }

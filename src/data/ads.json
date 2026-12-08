@@ -1,0 +1,1 @@
+{"enabled":false,"note":"AdSense is OFF by default. Add your AdSense client ID in site.json and paste ad code here only after you apply for AdSense. No fake IDs are used.","placements":[{"code":"","enabled":false,"slot":"top-banner"},{"code":"","enabled":false,"slot":"in-calculator"},{"code":"","enabled":false,"slot":"sidebar"}]}

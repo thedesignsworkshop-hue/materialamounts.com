@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import calcs from '../../data/calculators.json';
+const c = calcs.paint;
+---
+<Base title={c.seoTitle} description={c.seoDescription}>
+<h1>Paint Calculator</h1>
+<p class="lede">Wall area and coats, at 350 sq ft per gallon. 10% waste included.</p>
+<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / gallons</button><button id="btn-uk" type="button">UK — m / litres</button></div>
+<form class="calc" id="f" onsubmit="return false">
+<div class="row">
+<div><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" /></div>
+<div><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
+</div>
+<div class="results" aria-live="polite"><p class="big" id="out">—</p><ul id="list"></ul></div>
+</form>
+<h2>Formula used</h2>
+<p>Gallons = wall area ÷ 350 sq ft per gallon × coats × 1.10 waste. 1 gallon = 3.79 litres. Coverage varies by paint, colour and surface, check the tin.</p>
+<h2>Worked example</h2>
+<p>400 sq ft, 2 coats: 400 ÷ 350 × 2 × 1.10 = 2.51 gallons. Buy 3 gallons, or 9.5 litres.</p>
+<p class="small">Sources: 350 sq ft per gallon is a common label coverage for interior wall paint. Dark colours over light walls may need more.</p>
+<script>
+const $=id=>document.getElementById(id); let mode='us';
+function calc(){let A=parseFloat($('area').value)||0; if(mode==='uk')A=A/0.092903; const g=A/350*parseFloat($('coats').value)*1.10; $('out').textContent='Buy: '+g.toFixed(2)+' gallons ('+(g*3.78541).toFixed(1)+' litres)'; $('list').innerHTML='<li>Exact: '+g.toFixed(2)+' gallons / '+(g*4).toFixed(1)+' quarts</li><li>Coverage: 350 sq ft/gal · Coats: '+$('coats').value+' · Waste: 10%</li>';}
+document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',calc));
+$('btn-uk').addEventListener('click',()=>{mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('area').value=37.16;document.querySelectorAll('.u').forEach(e=>e.textContent='sq m');calc();});
+$('btn-us').addEventListener('click',()=>{mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('area').value=400;document.querySelectorAll('.u').forEach(e=>e.textContent='sq ft');calc();});
+calc();
+</script>
+</Base>

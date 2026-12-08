@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import calcs from '../../data/calculators.json';
+const c = calcs.paver;
+const faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pavers do I need for a patio?","acceptedAnswer":{"@type":"Answer","text":"Divide patio area by one paver area, then add 5 to 10 percent waste for cuts. This calculator uses 5 percent by default, 10 percent for diagonal patterns."}},{"@type":"Question","name":"How deep should paver base be?","acceptedAnswer":{"@type":"Answer","text":"A common range is 4 to 6 inches of compacted gravel base for a patio, plus 1 inch of bedding sand. Driveways need more. Check local guidance for your soil and use."}}]};
+---
+<Base title={c.seoTitle} description={c.seoDescription}>
+<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+<h1>Paver Calculator</h1>
+<p class="lede">Pavers, gravel base, bedding sand and polymeric sand for a patio or path.</p>
+<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
+<form class="calc" id="f" onsubmit="return false">
+<div class="row">
+<div><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" /></div>
+<div><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" /></div>
+</div>
+<div class="row">
+<div><label for="pl">Paver length (in)</label><select id="pl"><option value="12">12 in</option><option value="9">9 in</option><option value="6">6 in</option><option value="8">8 in</option></select></div>
+<div><label for="pw">Paver width (in)</label><select id="pw"><option value="12">12 in</option><option value="6">6 in</option><option value="9">9 in</option><option value="8">8 in</option></select></div>
+</div>
+<div class="row">
+<div><label for="waste">Waste</label><select id="waste"><option value="5">5% — straight pattern</option><option value="10">10% — diagonal / cuts</option></select></div>
+<div><label for="base">Base depth (in)</label><select id="base"><option value="4">4 in — patio</option><option value="6">6 in — heavier use</option></select></div>
+</div>
+<div class="results" aria-live="polite"><p class="big" id="out">—</p><ul id="list"></ul></div>
+</form>
+<h2>Formula used</h2>
+<p>Pavers = area ÷ paver area × (1 + waste). Base tons = area × base depth ÷ 12 × 100 lb per cu ft ÷ 2,000. Bedding sand 1 in, same density. Polymeric sand: 1 × 50 lb bag per about 80 sq ft. Gravel and sand density is about 100 lb per cu ft, a standard estimate.</p>
+<h2>Worked example</h2>
+<p>Patio 12 ft × 10 ft = 120 sq ft, 12 in × 12 in pavers, 5% waste: 120 ÷ 1 × 1.05 = 126 pavers. Base 4 in: 120 × 4 ÷ 12 = 40 cu ft = 2.0 tons. Bedding sand 1 in: 10 cu ft = 0.5 tons. Polymeric sand: ceil(120 ÷ 80) = 2 bags.</p>
+<div class="faq"><h2>Frequently asked questions</h2>
+<details><summary>How deep should paver base be?</summary><p>4 to 6 in of compacted gravel for a patio, plus 1 in bedding sand. Driveways need more.</p></details>
+<details><summary>How much waste should I add?</summary><p>5% for straight patterns, 10% for diagonal patterns and many cuts.</p></details>
+<details><summary>What is polymeric sand for?</summary><p>It fills joints and hardens to resist weeds and washout. Follow the product label.</p></details></div>
+<p class="small">Sources: base depth 4–6 in and bedding sand 1 in are standard patio guidance from paver manufacturers and trade guides. Densities are estimates, check your supplier.</p>
+<script>
+const $=id=>document.getElementById(id); let mode='us';
+function calc(){
+  let L=parseFloat($('l').value)||0,W=parseFloat($('w').value)||0;
+  if(mode==='uk'){L=L/0.3048;W=W/0.3048;}
+  const area=L*W, pArea=(parseFloat($('pl').value)*parseFloat($('pw').value))/144;
+  const pav=Math.ceil(area/pArea*(1+parseFloat($('waste').value)/100));
+  const base=(area*(parseFloat($('base').value)/12)*100)/2000, sand=(area*(1/12)*100)/2000, poly=Math.ceil(area/80);
+  $('out').textContent='Buy: '+pav+' pavers';
+  $('list').innerHTML='<li>Area: '+area.toFixed(0)+' sq ft ('+(area*0.092903).toFixed(1)+' sq m)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+$('base').value+' in</li>';
+}
+document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',calc));
+$('btn-uk').addEventListener('click',()=>{mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('l').value=3.66;$('w').value=3.05;document.querySelectorAll('.u').forEach(e=>e.textContent='m');calc();});
+$('btn-us').addEventListener('click',()=>{mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('l').value=12;$('w').value=10;document.querySelectorAll('.u').forEach(e=>e.textContent='ft');calc();});
+calc();
+</script>
+</Base>

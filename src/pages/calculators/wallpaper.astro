@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import calcs from '../../data/calculators.json';
+const c = calcs.wallpaper;
+const faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many rolls of wallpaper do I need?","acceptedAnswer":{"@type":"Answer","text":"Use the strip method: divide wall width by roll width to get strips needed, divide roll length by strip length to get strips per roll, then divide strips needed by strips per roll. Add 10% spare."}},{"@type":"Question","name":"What is the wallpaper strip method?","acceptedAnswer":{"@type":"Answer","text":"Cut the wallpaper into vertical strips the height of the wall, plus pattern repeat and trim. Count how many strips fit in one roll, and how many strips the wall needs."}}]};
+---
+<Base title={c.seoTitle} description={c.seoDescription}>
+<script type="application/ld+json" set:html={JSON.stringify(faq)} />
+<h1>Wallpaper Calculator</h1>
+<p class="lede">Strip method. Enter one wall at a time for best accuracy, or a whole room as total wall width.</p>
+<div class="toggle"><button id="btn-us" class="active" type="button">US — in / ft</button><button id="btn-uk" type="button">UK — cm / m</button></div>
+<form class="calc" id="f" onsubmit="return false">
+<div class="row">
+<div><label for="ww">Wall width <span class="u">ft</span></label><input id="ww" type="number" min="0" step="0.01" value="12" /></div>
+<div><label for="wh">Wall height <span class="u">ft</span></label><input id="wh" type="number" min="0" step="0.01" value="8" /></div>
+</div>
+<div class="row">
+<div><label for="ded">Doors and windows to deduct (sq ft, 0 if none)</label><input id="ded" type="number" min="0" step="0.01" value="15" /></div>
+<div><label for="rep">Pattern repeat (in, 0 if plain)</label><input id="rep" type="number" min="0" step="0.01" value="12" /></div>
+</div>
+<div class="row">
+<div><label for="rw">Roll width (in)</label><input id="rw" type="number" min="0" step="0.01" value="20.5" /></div>
+<div><label for="rl">Roll length (ft)</label><input id="rl" type="number" min="0" step="0.01" value="33" /></div>
+</div>
+<div class="results" aria-live="polite"><p class="big" id="out">—</p><ul id="list"></ul></div>
+</form>
+<h2>Formula used</h2>
+<p>Strip length = wall height + pattern repeat + 4 in trim. Strips per roll = floor(roll length ÷ strip length). Strips needed = ceil(wall width ÷ roll width × 1.10 spare). Rolls = ceil(strips needed ÷ strips per roll). US roll: 20.5 in × 33 ft. Euro roll: 53 cm × 10.05 m.</p>
+<h2>Worked example</h2>
+<p>Wall 12 ft wide × 8 ft high, 15 sq ft doors, repeat 12 in, US roll 20.5 in × 33 ft. Strip length = 8 ft + 12 in + 4 in = 9.33 ft. Strips per roll = floor(33 ÷ 9.33) = 3. Strips needed = ceil(144 ÷ 20.5 × 1.10) = 8. Rolls = ceil(8 ÷ 3) = 3 rolls.</p>
+<div class="faq"><h2>Frequently asked questions</h2>
+<details><summary>What is the strip method?</summary><p>Cut wallpaper into vertical strips the height of the wall, plus repeat and trim. Count strips per roll and strips needed.</p></details>
+<details><summary>Should I add spare?</summary><p>Yes, 10% spare covers pattern matching, mistakes and future repairs.</p></details>
+<details><summary>Do I deduct doors and windows?</summary><p>Yes for area, but the strip count already covers it in most cases. Keep the deduction small, or enter 0 and use the spare.</p></details></div>
+<p class="small">Sources: standard US roll 20.5 in × 33 ft and Euro roll 53 cm × 10.05 m are common product sizes. Check your roll label, sizes vary by brand.</p>
+<script>
+const $=id=>document.getElementById(id); let mode='us';
+function calc(){
+  let W=parseFloat($('ww').value)||0, H=parseFloat($('wh').value)||0, D=parseFloat($('ded').value)||0, R=parseFloat($('rep').value)||0, RW=parseFloat($('rw').value)||0, RL=parseFloat($('rl').value)||0;
+  if(mode==='uk'){W=W/0.3048;H=H/0.3048;D=D/0.092903;R=R/2.54;RW=RW/2.54;RL=RL/0.3048;}
+  const strip=(H*12+R+4)/12, per=Math.max(1,Math.floor(RL/strip)), need=Math.ceil(((W*12)/RW)*1.10), rolls=Math.ceil(need/per);
+  $('out').textContent='Buy: '+rolls+' roll'+(rolls>1?'s':'');
+  $('list').innerHTML='<li>Strips needed: '+need+' · Strips per roll: '+per+'</li><li>Strip length: '+strip.toFixed(2)+' ft ('+(strip*0.3048).toFixed(2)+' m)</li><li>Wall area after deduction: '+Math.max(0,W*H-D).toFixed(0)+' sq ft</li><li>Spare: 10% included</li>';
+}
+document.querySelectorAll('#f input').forEach(e=>e.addEventListener('input',calc));
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('ww').value=12;$('wh').value=8;$('ded').value=15;$('rep').value=12;$('rw').value=20.5;$('rl').value=33;document.querySelectorAll('.u').forEach(e=>e.textContent='ft');calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('ww').value=3.66;$('wh').value=2.44;$('ded').value=1.39;$('rep').value=30.48;$('rw').value=52.07;$('rl').value=10.06;document.querySelectorAll('.u').forEach(e=>e.textContent='m');calc();}});
+calc();
+</script>
+</Base>

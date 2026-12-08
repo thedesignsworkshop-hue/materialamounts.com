@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+const { title, description, canonical } = Astro.props;
+const pageTitle = title ? (title.includes(site.siteName) ? title : `${title} | ${site.siteName}`) : `${site.siteName} — ${site.tagline}`;
+const pageDesc = description || site.description;
+const url = canonical || Astro.url.href;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+<meta name="description" content={pageDesc} />
+<link rel="canonical" href={url} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDesc} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={site.siteName} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+{site.ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
+{site.ga4Id && <script define:vars={{ ga4Id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',ga4Id);</script>}
+<slot name="head" />
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">{site.logoText.split(' ')[0]} <span>{site.logoText.split(' ').slice(1).join(' ')}</span></a>
+<nav class="main" aria-label="Main navigation">{site.nav.map((n) => <a href={n.url}>{n.label}</a>)}</nav>
+</div></header>
+<main><div class="wrap"><slot /></div></main>
+<footer class="site"><div class="wrap">
+<p>{site.footerNote}</p>
+<p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/affiliate-disclosure/">Affiliate Disclosure</a> · <a href="/blog/">Blog</a></p>
+<p class="small">© {new Date().getFullYear()} {site.siteName}. Estimates only. Check product labels before buying.</p>
+</div></footer>
+</body>
+</html>

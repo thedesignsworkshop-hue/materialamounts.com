@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import calcs from '../data/calculators.json';
+---
+<Base title="Home Materials Calculators — Deck Stain, Wallpaper, Paver, Paint, Concrete" description={site.description}>
+<section class="hero">
+<h1>How much material do you actually need?</h1>
+<p class="lede">{site.tagline} Enter your measurements, get a shopping list in seconds. Free, no sign-up, calculations run in your browser.</p>
+<p><a class="btn" href="/calculators/deck-stain/">Start with deck stain</a> <a class="btn secondary" href="/calculators/">All calculators</a></p>
+</section>
+<h2>Popular calculators</h2>
+<div class="grid">
+<article class="card"><h3><a href="/calculators/deck-stain/">Deck Stain Calculator</a></h3><p>{calcs['deck-stain'].seoDescription}</p><p><a href="/calculators/deck-stain/">Calculate stain →</a></p></article>
+<article class="card"><h3><a href="/calculators/wallpaper/">Wallpaper Calculator</a></h3><p>{calcs.wallpaper.seoDescription}</p><p><a href="/calculators/wallpaper/">Calculate rolls →</a></p></article>
+<article class="card"><h3><a href="/calculators/paver/">Paver Calculator</a></h3><p>{calcs.paver.seoDescription}</p><p><a href="/calculators/paver/">Calculate pavers →</a></p></article>
+<article class="card"><h3><a href="/calculators/paint/">Paint Calculator</a></h3><p>{calcs.paint.seoDescription}</p><p><a href="/calculators/paint/">Calculate paint →</a></p></article>
+<article class="card"><h3><a href="/calculators/concrete/">Concrete Calculator</a></h3><p>{calcs.concrete.seoDescription}</p><p><a href="/calculators/concrete/">Calculate concrete →</a></p></article>
+</div>
+<h2>How it works</h2>
+<ol><li>Measure your space in feet or metres.</li><li>Enter the numbers. The calculator updates live.</li><li>Buy the shopping list, with 5–10% spare already added where it matters.</li></ol>
+<p class="hint">Coverage rates are standard ranges from product labels, shown on each calculator page. They vary by brand, wood and surface. Always check the label on the tin or bag you buy.</p>
+<h2>Latest from the blog</h2>
+<p><a href="/blog/">Read the guides →</a> How much deck stain, the wallpaper strip method, and paver base and sand explained with worked examples.</p>
+</Base>
