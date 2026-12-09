@@ -206,3 +206,12 @@ PageSpeed Accessibility flagged pale grey text. Two variables darkened in
 - Build: 19 pages, sitemap 18 URLs, all titles <=60 chars, 1 H1 per indexable page, 404 noindex, HowTo on all 5 calculators, admin config.yml valid YAML.
 - Calculator tests (Node, src/lib/calculators.mjs): 11/11 PASS — deck 1.86/2.79 gal, wallpaper 3 rolls, paver 126, paint 2.51 gal, concrete 1.23 cu yd, bags 75/56; display math: paint cans 3, deck UK 2 x 5 L tins, paver 2.0 tons = 1.81 tonnes.
 - All inline scripts parse (node --check). No live browser test in this session; visual check still needed before relying on the deploy.
+
+## Paint room-size presets + table — 9 Dec 2026, local only — NOT pushed or deployed
+- Paint calculator presets changed from generic Small 250 / Medium 400 / Large 600 sq ft to standard room sizes: Small bedroom 10x10 (320 sq ft), Double bedroom 12x12 (384, new default, active), Primary bedroom 14x16 (480), Living room 16x20 (576). All 2 coats.
+- New "Common room sizes at a glance" table on /calculators/paint/ with the same 5 rooms, 1-coat and 2-coat gallons, buy amounts; numbers match the paint guide's table exactly (guide gained the 16x20 row too: 576 sq ft, 1.81 / 3.62 gal, buy 4 gallons).
+- CORRECTION before publish: the table's original "buy" amounts mixed quart buys (2 gal + 1 qt) with whole-gallon buys, contradicting the calculator's whole-gallon rule (Math.ceil) and the worked example/FAQ (buy 3 gal for 12x12). Fixed to whole gallons throughout, both on the calculator page and in the guide: 2.01 / 2.41 / 2.61 gal -> 3 gal, 3.02 / 3.62 gal -> 4 gal. Guide paragraph updated to state the whole-gallon rule, with a quart only as an option if you already have the same paint.
+- Worked example, visible FAQ and FAQ JSON-LD now use the 12x12 room: 384 sq ft, 2.41 gal for 2 coats, buy 3 gallons. Meta description now mentions standard room sizes.
+- All figures use the site formula (350 sq ft/gal, 2 coats, 10% waste, 8 ft walls, gross wall area). Verified against src/lib/calculators.mjs: 2.01 / 2.41 / 2.61 / 3.02 / 3.62 gal, all match the table.
+- Note: the old "paint 2.51 gal" page-default sample in the notes above is now a lib-only sample (400 sq ft input); the page default is 384 sq ft / 2.41 gal. Formulas unchanged.
+- Build: `npm run build` passed, 19 pages. JSON-LD parses, 1 H1, sitemap still 18 URLs. NOT pushed to GitHub, so NOT live yet — needs Usman's yes to publish.

@@ -4,7 +4,7 @@ import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.paint;
 const howto = {"@type":"HowTo","name":"How to calculate paint","step":[{"@type":"HowToStep","text":"Measure each wall (length times height) and add the areas together."},{"@type":"HowToStep","text":"Divide wall area by 350 sq ft per gallon."},{"@type":"HowToStep","text":"Multiply by coats and add 10 percent waste."},{"@type":"HowToStep","text":"Buy the rounded-up amount in whole gallons."}]};
-const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much paint do I need for a room?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall (length times height) and add the areas together. At 350 sq ft per gallon, 400 sq ft of wall area needs about 2.51 gallons for two coats with 10 percent waste, so buy 3 gallons."}},{"@type":"Question","name":"Does paint coverage change with colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Light colours over a similar shade often need less. Check the tin and allow an extra coat for a big colour change."}},{"@type":"Question","name":"Should I deduct doors and windows?","acceptedAnswer":{"@type":"Answer","text":"You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups, and the calculator already adds 10 percent waste."}}]};
+const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much paint do I need for a room?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall (length times height) and add the areas together. At 350 sq ft per gallon, a 12 by 12 ft room with 8 ft walls has 384 sq ft of wall area and needs about 2.41 gallons for two coats with 10 percent waste, so buy 3 gallons."}},{"@type":"Question","name":"Does paint coverage change with colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Light colours over a similar shade often need less. Check the tin and allow an extra coat for a big colour change."}},{"@type":"Question","name":"Should I deduct doors and windows?","acceptedAnswer":{"@type":"Answer","text":"You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups, and the calculator already adds 10 percent waste."}}]};
 ---
 <Base title={c.seoTitle} description={c.seoDescription} schema={[faq, howto]} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Paint Calculator", url: "https://materialamounts.com/calculators/paint/" }]}>
 <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Paint</li></ol></nav>
@@ -20,13 +20,14 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <form class="calc" id="f" onsubmit="return false">
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your room</h2>
 <p class="step-hint" id="step1-hint">Add up the wall areas: each wall is length × height. Leave doors and windows in as spare, or deduct them.</p>
-<div class="presets"><span class="lbl">Quick room:</span>
-<button class="preset" type="button" data-preset='{"area":"250","coats":"2"}'>Small room · 250 sq ft</button>
-<button class="preset active" type="button" data-preset='{"area":"400","coats":"2"}'>Medium room · 400 sq ft</button>
-<button class="preset" type="button" data-preset='{"area":"600","coats":"2"}'>Large room · 600 sq ft</button>
+<div class="presets"><span class="lbl">Quick room size:</span>
+<button class="preset" type="button" data-preset='{"area":"320","coats":"2"}'>Small bedroom 10 × 10 ft · 320 sq ft</button>
+<button class="preset active" type="button" data-preset='{"area":"384","coats":"2"}'>Double bedroom 12 × 12 ft · 384 sq ft</button>
+<button class="preset" type="button" data-preset='{"area":"480","coats":"2"}'>Primary bedroom 14 × 16 ft · 480 sq ft</button>
+<button class="preset" type="button" data-preset='{"area":"576","coats":"2"}'>Living room 16 × 20 ft · 576 sq ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" data-slider="0:2000:10" data-uk-factor="0.092903" aria-describedby="step1-hint area-hint" /></div>
+<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="384" data-slider="0:2000:10" data-uk-factor="0.092903" aria-describedby="step1-hint area-hint" /></div>
 <div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
 </div>
 <p class="field-hint" id="area-hint">Tip: measure each wall (length × height) and add the areas together. Deduct large windows and doors if you like, or leave them in as spare.</p>
@@ -50,15 +51,30 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 </div>
 <div class="content-card">
 <h2>Worked example</h2>
-<p>400 sq ft, 2 coats: 400 ÷ 350 × 2 × 1.10 = 2.51 gallons. Buy 3 gallons, or 9.5 litres.</p>
+<p>12 × 12 ft room, 8 ft walls, 2 coats: wall area is 2 × (12 + 12) × 8 = 384 sq ft. 384 ÷ 350 × 2 × 1.10 = 2.41 gallons. Buy 3 gallons, or 9.1 litres.</p>
 <p class="small">Sources: 350 sq ft per gallon is a common label coverage for interior wall paint. Dark colours over light walls may need more.</p>
+</div>
+<div class="content-card">
+<h2>Common room sizes at a glance</h2>
+<p>Standard rooms, 8 ft ceilings, gross wall area with doors and windows left in as spare, 350 sq ft per gallon, 10% waste. The presets above load each room into the calculator.</p>
+<table>
+<thead><tr><th>Room</th><th>Wall area</th><th>1 coat</th><th>2 coats</th><th>Buy for 2 coats</th></tr></thead>
+<tbody>
+<tr><td>Small bedroom 10 × 10 ft</td><td>320 sq ft</td><td>1.01 gal</td><td>2.01 gal</td><td>3 gallons</td></tr>
+<tr><td>Double bedroom 12 × 12 ft</td><td>384 sq ft</td><td>1.21 gal</td><td>2.41 gal</td><td>3 gallons</td></tr>
+<tr><td>Double bedroom 12 × 14 ft</td><td>416 sq ft</td><td>1.31 gal</td><td>2.61 gal</td><td>3 gallons</td></tr>
+<tr><td>Primary bedroom 14 × 16 ft</td><td>480 sq ft</td><td>1.51 gal</td><td>3.02 gal</td><td>4 gallons</td></tr>
+<tr><td>Living room 16 × 20 ft</td><td>576 sq ft</td><td>1.81 gal</td><td>3.62 gal</td><td>4 gallons</td></tr>
+</tbody>
+</table>
+<p class="small">UK rooms are smaller on average: a single bedroom is about 7.5 sq m, a double about 13.4 sq m, a living room about 17.1 sq m. Switch to UK mode above to see the same rooms in sq m and litres. Full room-by-room detail is in the <a href="/blog/how-much-paint-do-i-need/">paint guide</a>.</p>
 </div>
 <div class="content-card">
 <h2>How to use the result</h2>
 <p>Measure each wall, length times height, and add the areas together. Deduct large windows and doors if you like, or leave them in as spare. Buy full gallons where you can: paint colour can vary slightly between batches, and the spare is useful for touch-ups. For a big colour change, plan on the extra coat the calculator already counts.</p>
 </div>
 <div class="faq content-card"><h2>Frequently asked questions</h2>
-<details><summary>How much paint do I need for a room?</summary><p>Measure each wall and add the areas. 400 sq ft of wall area needs about 2.51 gallons for two coats with waste, so buy 3 gallons.</p></details>
+<details><summary>How much paint do I need for a room?</summary><p>Measure each wall and add the areas. A 12 × 12 ft room with 8 ft walls has 384 sq ft of wall area and needs about 2.41 gallons for two coats with waste, so buy 3 gallons.</p></details>
 <details><summary>Does paint coverage change with colour?</summary><p>Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Check the tin.</p></details>
 <details><summary>Should I deduct doors and windows?</summary><p>You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups.</p></details></div>
 <div class="content-card">

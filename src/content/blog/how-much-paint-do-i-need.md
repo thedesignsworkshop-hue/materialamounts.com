@@ -73,12 +73,13 @@ These figures use 8 ft ceilings, gross wall area with doors and windows left in 
 
 | Room | Wall area | 1 coat | 2 coats | Buy for 2 coats |
 | --- | --- | --- | --- | --- |
-| 10 x 10 ft | 320 sq ft | 1.01 gal | 2.01 gal | 2 gallons and 1 quart |
+| 10 x 10 ft | 320 sq ft | 1.01 gal | 2.01 gal | 3 gallons |
 | 12 x 12 ft | 384 sq ft | 1.21 gal | 2.41 gal | 3 gallons |
 | 12 x 14 ft | 416 sq ft | 1.31 gal | 2.61 gal | 3 gallons |
-| 14 x 16 ft | 480 sq ft | 1.51 gal | 3.02 gal | 3 gallons and 1 quart |
+| 14 x 16 ft | 480 sq ft | 1.51 gal | 3.02 gal | 4 gallons |
+| 16 x 20 ft | 576 sq ft | 1.81 gal | 3.62 gal | 4 gallons |
 
-If the exact figure is only just over a whole gallon, a quart usually covers the difference. A gallon is 4 quarts, so 2.01 gallons is 2 gallons and almost nothing extra. Buying a third gallon for 0.01 gallons is only worth it if you want touch-up paint, which is often a good idea anyway.
+Buy amounts are rounded up to whole gallons, the same rule the calculator uses. That keeps all the paint for a room in one batch and leaves spare for touch-ups. If the exact figure is only just over a whole gallon and you already have some of the same paint, a quart can cover the difference, but for a fresh buy whole gallons are the safe figure.
 
 ## Ceilings, trim and doors
 
