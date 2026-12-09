@@ -1,10 +1,13 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-const { title, description, canonical, type, breadcrumbs, schema, noSchema, noIndex } = Astro.props;
+const { title, description, canonical, type, breadcrumbs, schema, noSchema, noIndex, ogTitle, ogDescription, ogImage } = Astro.props;
 const pageTitle = title ? (title.includes(site.siteName) ? title : `${title} | ${site.siteName}`) : `${site.siteName} — ${site.tagline}`;
 const pageDesc = description || site.description;
 const url = canonical || Astro.url.href;
+const ogTitleText = ogTitle || pageTitle;
+const ogDescText = ogDescription || pageDesc;
+const ogImageUrl = ogImage ? (ogImage.startsWith('http') ? ogImage : `https://materialamounts.com${ogImage}`) : undefined;
 const ogType = type || 'website';
 // Structured data: every page gets a WebPage node (except 404/admin, which
 // opt out with noSchema). Pages pass breadcrumbs and extra schema (FAQ,
@@ -29,8 +32,9 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 {noIndex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content="#0e4d2e" />
 <link rel="canonical" href={url} />
-<meta property="og:title" content={pageTitle} />
-<meta property="og:description" content={pageDesc} />
+<meta property="og:title" content={ogTitleText} />
+<meta property="og:description" content={ogDescText} />
+{ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={url} />
 <meta property="og:site_name" content={site.siteName} />

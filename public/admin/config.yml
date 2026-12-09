@@ -24,10 +24,23 @@ collections:
     slug: '{{slug}}'
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: description, label: SEO description, widget: text, hint: 'Keep under 160 characters.' }
+      - { name: description, label: Short description, widget: text, hint: 'Shown on the blog list and as the fallback meta description. Keep under 160 characters.' }
       - { name: pubDate, label: Publish date, widget: datetime }
+      - { name: updatedDate, label: Last updated date, widget: datetime, required: false, hint: 'Shown on the article when set.' }
       - { name: author, label: Author, widget: string, default: 'Material Amounts' }
+      - { name: featuredImage, label: Featured image, widget: image, required: false, hint: 'Shown at the top of the article. Uploads to /uploads.' }
+      - { name: category, label: Category, widget: select, required: false, options: ['Deck Stain', 'Wallpaper', 'Paver', 'Paint', 'Concrete', 'General'] }
       - { name: tags, label: Tags, widget: list, required: false }
+      - { name: seoTitle, label: 'SEO — SEO title', widget: string, required: false, hint: 'Shown in Google results. Keep under 60 characters. Leave blank to use the article title.' }
+      - { name: seoDescription, label: 'SEO — Meta description', widget: text, required: false, hint: 'Shown in Google results. Keep under 160 characters. Leave blank to use the short description.' }
+      - { name: focusKeyword, label: 'SEO — Focus keyword', widget: string, required: false, hint: 'The main term this article targets. Used for your own tracking only, it is not shown on the page.' }
+      - { name: secondaryKeywords, label: 'SEO — Secondary keywords', widget: list, required: false }
+      - { name: canonicalUrl, label: 'SEO — Canonical URL', widget: string, required: false, hint: 'Leave blank unless this article is a copy of a page elsewhere.' }
+      - { name: ogTitle, label: 'SEO — Social sharing title', widget: string, required: false, hint: 'Title shown when shared on Facebook or WhatsApp. Leave blank to use the SEO title.' }
+      - { name: ogDescription, label: 'SEO — Social sharing description', widget: text, required: false }
+      - { name: socialImage, label: 'SEO — Social sharing image', widget: image, required: false, hint: 'Best size 1200 x 630. Leave blank to use the featured image.' }
+      - { name: noindex, label: 'SEO — Keep out of search results (noindex)', widget: boolean, default: false, hint: 'Only tick to keep a page out of search results.' }
+      - { name: scheduledDate, label: Scheduled publish date, widget: datetime, required: false, hint: 'Leave blank to publish now. A future date hides the post from the blog, homepage, related guides and sitemap, and its URL returns a 404 until that date.' }
       - { name: body, label: Body, widget: markdown }
   - name: pages
     label: Pages
@@ -37,6 +50,12 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: description, label: SEO description, widget: text }
+      - { name: seoTitle, label: SEO title, widget: string, required: false, hint: 'Keep under 60 characters. Leave blank to use the page title.' }
+      - { name: seoDescription, label: Meta description, widget: text, required: false, hint: 'Keep under 160 characters.' }
+      - { name: canonicalUrl, label: Canonical URL, widget: string, required: false }
+      - { name: ogTitle, label: Social sharing title, widget: string, required: false }
+      - { name: ogDescription, label: Social sharing description, widget: text, required: false }
+      - { name: noindex, label: 'Keep out of search results (noindex)', widget: boolean, default: false, hint: 'Only tick to keep a page out of search results.' }
       - { name: body, label: Body, widget: markdown }
   - name: calculators
     label: Calculators
@@ -125,7 +144,26 @@ collections:
         label: Ads
         file: src/data/ads.json
         fields:
-          - { name: enabled, label: Ads enabled, widget: boolean, default: false }
+          - { name: enabled, label: Ads enabled (master switch), widget: boolean, default: false, hint: 'Keep OFF until AdSense is approved. No ad code is shown on the site while this is off.' }
+          - { name: note, label: Note, widget: text, required: false }
+          - name: placements
+            label: Ad placements
+            widget: list
+            fields:
+              - { name: name, label: Placement name, widget: string }
+              - { name: location, label: Location, widget: select, options: ['homepage', 'blog article', 'calculator page', 'header', 'in-content', 'sidebar'] }
+              - { name: enabled, label: Enabled, widget: boolean, default: false }
+              - { name: status, label: Status, widget: select, options: ['active', 'inactive', 'pending approval'], default: 'inactive' }
+              - { name: code, label: Ad code, widget: text, required: false, hint: 'Paste ad code only after approval. Leave blank until then.' }
+      - name: adsense
+        label: AdSense readiness
+        file: src/data/adsense.json
+        fields:
+          - { name: applicationStatus, label: Application status, widget: select, options: ['not applied', 'applied', 'under review', 'approved', 'rejected'], default: 'not applied' }
+          - { name: approvalStatus, label: Approval status, widget: select, options: ['not approved', 'approved', 'rejected'], default: 'not approved', hint: 'Only set to approved when Google actually confirms approval.' }
+          - { name: pendingRequirements, label: Pending requirements, widget: list, required: false }
+          - { name: policyIssues, label: Policy or compliance issues, widget: list, required: false }
+          - { name: improvements, label: Required website improvements, widget: list, required: false }
           - { name: note, label: Note, widget: text, required: false }
       - name: affiliates
         label: Affiliate links

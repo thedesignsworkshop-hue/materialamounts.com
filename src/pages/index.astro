@@ -4,7 +4,8 @@ import CalcIcon from '../components/CalcIcon.astro';
 import site from '../data/site.json';
 import calcs from '../data/calculators.json';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
+import { visiblePosts } from '../lib/blog';
+const posts = visiblePosts(await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 const websiteSchema = {
   "@type": "WebSite",
   "name": site.siteName,

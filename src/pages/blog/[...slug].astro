@@ -1,32 +1,40 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { visiblePosts } from '../../lib/blog';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  // Scheduled posts (scheduledDate in the future) get no page at all,
+  // so their URL 404s and the sitemap never lists them.
+  const posts = visiblePosts(await getCollection('blog'));
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 const { post } = Astro.props;
 const { Content } = await post.render();
-const allPosts = (await getCollection('blog')).filter((p) => p.slug !== post.slug).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
+const allPosts = visiblePosts((await getCollection('blog')).filter((p) => p.slug !== post.slug)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 const byTag = allPosts.filter((p) => (p.data.tags || []).some((t) => (post.data.tags || []).includes(t)));
 const related = [...byTag, ...allPosts.filter((p) => !byTag.includes(p))].slice(0, 3);
-const url = `https://materialamounts.com/blog/${post.slug}/`;
+const url = post.data.canonicalUrl || `https://materialamounts.com/blog/${post.slug}/`;
+const seoTitle = post.data.seoTitle || post.data.title;
+const seoDescription = post.data.seoDescription || post.data.description;
+const ogImage = post.data.socialImage || post.data.featuredImage;
 const articleSchema = {
   "@type": "Article",
   "headline": post.data.title,
-  "description": post.data.description,
+  "description": seoDescription,
   "url": url,
   "datePublished": post.data.pubDate.toISOString().split('T')[0],
+  ...(post.data.updatedDate ? { "dateModified": post.data.updatedDate.toISOString().split('T')[0] } : {}),
   "author": { "@type": "Organization", "name": "Material Amounts", "url": "https://materialamounts.com/" },
   "publisher": { "@type": "Organization", "name": "Material Amounts", "url": "https://materialamounts.com/" },
   "inLanguage": "en-GB",
   "mainEntityOfPage": url
 };
 ---
-<Base title={post.data.title} description={post.data.description} type="article" schema={articleSchema} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Blog", url: "https://materialamounts.com/blog/" }, { name: post.data.title, url }]}>
+<Base title={seoTitle} description={seoDescription} canonical={url} type="article" noIndex={post.data.noindex} ogTitle={post.data.ogTitle} ogDescription={post.data.ogDescription} ogImage={ogImage} schema={articleSchema} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Blog", url: "https://materialamounts.com/blog/" }, { name: post.data.title, url }]}>
 <article class="prose">
 <h1>{post.data.title}</h1>
-<p class="small">{post.data.pubDate.toDateString()} · {post.data.author}</p>
+<p class="small">{post.data.pubDate.toDateString()}{post.data.updatedDate ? ` · Updated ${post.data.updatedDate.toDateString()}` : ''} · {post.data.author}</p>
+{post.data.featuredImage && <img src={post.data.featuredImage} alt={post.data.title} loading="lazy" />}
 <Content />
 </article>
 <div class="content-card">

@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
+import { visiblePosts } from '../../lib/blog';
+const posts = visiblePosts(await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 ---
 <Base title="Blog — Home Materials Guides" description="Guides for deck stain, wallpaper, pavers, paint and concrete. Worked examples, formulas and shopping lists." breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Blog", url: "https://materialamounts.com/blog/" }]}>
 <h1>Home Materials Guides</h1>
