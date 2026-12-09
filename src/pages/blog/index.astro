@@ -1,14 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 ---
 <Base title="Blog — Home Materials Guides" description="Guides for deck stain, wallpaper, pavers, paint and concrete. Worked examples, formulas and shopping lists." breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Blog", url: "https://materialamounts.com/blog/" }]}>
-<h1>Blog</h1>
+<h1>Home Materials Guides</h1>
 <p class="lede">Practical guides with worked examples. No fluff, just the numbers and how to use them.</p>
 <h2>Latest guides</h2>
 <div class="grid">
-{posts.map((p) => <article class="card"><h3><a href={`/blog/${p.slug}/`}>{p.data.title}</a></h3><p>{p.data.description}</p><p class="small">{p.data.pubDate.toDateString()} · {p.data.author}</p></article>)}
-<p>Every guide has a matching free calculator. See <a href="/calculators/">all calculators</a>.</p>
+{posts.map((p) => <article class="card"><h3><a href={`/blog/${p.slug}/`}>{p.data.title}</a></h3><p>{p.data.description}</p><p class="small">{p.data.pubDate.toDateString()} · {p.data.author}</p><p><a class="cta-link" href={`/blog/${p.slug}/`}>Read the guide →</a></p></article>)}
 </div>
+<p>Every guide has a matching free calculator. See <a href="/calculators/">all calculators</a>.</p>
 </Base>

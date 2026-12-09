@@ -77,6 +77,23 @@ collections:
               - { name: baseDepthIn, label: 'Base depth (in)', widget: number }
               - { name: beddingSandDepthIn, label: 'Bedding sand (in)', widget: number }
               - { name: wastePercent, label: 'Waste (%)', widget: number }
+          - name: paint
+            label: Paint
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: seoTitle, label: SEO title, widget: string }
+              - { name: seoDescription, label: SEO description, widget: text }
+              - { name: coverageSqFtPerGal, label: 'Coverage (sq ft / gal)', widget: number }
+          - name: concrete
+            label: Concrete
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: seoTitle, label: SEO title, widget: string }
+              - { name: seoDescription, label: SEO description, widget: text }
+              - { name: bag60YieldCuFt, label: '60 lb bag yield (cu ft)', widget: number }
+              - { name: bag80YieldCuFt, label: '80 lb bag yield (cu ft)', widget: number }
   - name: settings
     label: Site settings
     files:
@@ -88,6 +105,19 @@ collections:
           - { name: tagline, label: Tagline, widget: string }
           - { name: description, label: Site description, widget: text }
           - { name: logoText, label: Logo text, widget: string }
+          - name: nav
+            label: Navigation links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram URL, widget: string, required: false }
+              - { name: pinterest, label: Pinterest URL, widget: string, required: false }
+              - { name: youtube, label: YouTube URL, widget: string, required: false }
           - { name: ga4Id, label: 'Google Analytics 4 ID (leave blank until set up)', widget: string, required: false }
           - { name: adsenseClient, label: 'AdSense client ID, e.g. ca-pub-... (leave blank until approved)', widget: string, required: false }
           - { name: footerNote, label: Footer note, widget: text }

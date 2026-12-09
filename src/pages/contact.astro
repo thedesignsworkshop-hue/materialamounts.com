@@ -5,11 +5,11 @@ import Base from '../layouts/Base.astro';
 <h1>Contact</h1>
 <h2>Send a message</h2>
 <p>Questions, corrections, or a calculator you want added? Send a message. Before you write, you may already find the answer in our <a href="/calculators/">calculators</a> or <a href="/blog/">guides</a>.</p>
-<form class="calc" action="#" onsubmit="alert('This form is a placeholder until an email or form service is connected. No message was sent.'); return false;">
+<form class="calc" action="#" onsubmit="alert('This contact form is not connected yet. No message was sent.'); return false;">
 <label for="name">Name</label><input id="name" type="text" required />
 <label for="email">Email</label><input id="email" type="email" required />
 <label for="msg">Message</label><textarea id="msg" rows="5" required></textarea>
 <p><button class="btn" type="submit">Send message</button></p>
-<p class="hint">This form has no backend yet. To make it work for free, connect Formspree, Cloudflare Workers, or an email link, and update this page. See README.md.</p>
+<p class="hint">This form is not connected yet, so no message is sent. Please check back soon.</p>
 </form>
 </Base>

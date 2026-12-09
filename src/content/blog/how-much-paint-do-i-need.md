@@ -1,5 +1,5 @@
 ---
-title: "How Much Paint Do I Need? Coverage, Formula and Examples for Any Room"
+title: "How Much Paint Do I Need?"
 description: "How much paint for a room, with the formula, a worked example, coverage by brand, and a table for common room sizes, in gallons and litres."
 pubDate: 2026-12-09
 author: "Material Amounts"
@@ -7,7 +7,7 @@ tags: ["paint", "paint coverage", "how much"]
 ---
 ## The short answer
 
-For a medium room with 400 sq ft of wall area, you need about **2.51 gallons for two coats**, so buy **3 gallons**. That is at 350 sq ft per gallon with 10 percent waste, which is the rate our [paint calculator](/calculators/paint/) uses. In the UK, the same room is about 37 sq m and needs about 9.5 litres, so buy a 10 litre tin, or a 5 litre tin and a 1 litre tin for touch-ups.
+For a medium room with 400 sq ft of wall area, you need about **2.51 gallons for two coats**, so buy **3 gallons**. That is at 350 sq ft per gallon with 10 percent waste, which is the rate our [paint calculator](/calculators/paint/) uses. In the UK, the same room is about 37 sq m. At the calculator's US rate that is about 9.5 litres for two coats including waste, so buy a 10 litre tin. With UK emulsion at about 12 sq m per litre, the same two coats including waste need about 6.8 litres, so buy a 5 litre tin plus a 2.5 litre tin. Check your tin: the calculator uses the US rate of 350 sq ft per gallon (about 8.6 sq m per litre).
 
 The number on the tin is only half the story. Wall area, coats, colour change, surface and waste all move the answer. This guide works through each one, with a table for common room sizes, so you can buy the right amount in one trip.
 
@@ -19,7 +19,7 @@ Wall area is the area you actually paint. For each wall, multiply length by heig
 
 Coverage is the figure on the tin, in square feet per gallon for one coat. Our calculator uses 350 sq ft per gallon, a common label figure for interior wall paint. If your tin says something else, use its number instead. The tin is always right for its own paint.
 
-Coats is usually 1 or 2. A same-colour refresh often needs 1 coat. A colour change, new drywall or a first coat on bare plaster usually needs 2.
+Usually 1 or 2 coats. Refreshing the same colour often needs 1 coat. A colour change, new drywall (plasterboard in the UK) or a first coat on bare plaster usually needs 2.
 
 Waste is 10 percent in this guide and in the calculator. It covers what stays on the roller, spills, and touch-ups. It is not padding for its own sake. A part tin left over is useful. A part tin missing is a second trip.
 
@@ -39,7 +39,7 @@ A bedroom 4 m by 3.5 m with a 2.4 m ceiling has a wall perimeter of 15 m, so 15 
 
 UK matt emulsion typically covers about 12 sq m per litre on a real wall. The tin may say up to 13 or 14 sq m per litre, but that is for a smooth, sealed surface in ideal conditions. Plan on 12.
 
-Two coats is 32.6 ÷ 12 × 2 = 5.4 litres. Buy a 5 litre tin and a 1 litre tin, or a 10 litre tin if the price per litre is better and you have another room coming up. The [paint calculator](/calculators/paint/) has a UK mode that does the same sum in metres and litres.
+Two coats is 32.6 ÷ 12 × 2 = 5.4 litres, plus 10 percent waste is about 6.0 litres. Buy a 5 litre tin and a 1 litre tin, or a 10 litre tin if the price per litre is better and you have another room coming up. The [paint calculator](/calculators/paint/) has a UK mode that converts the same sum into metres and litres, but it still uses the US coverage rate of 350 sq ft per gallon. UK emulsion at 12 sq m per litre covers further, so check your tin: you may need less than the calculator shows.
 
 ## Coverage by brand and paint type
 
@@ -59,7 +59,7 @@ In metric, 350 sq ft per gallon is about 8.6 sq m per litre. UK matt emulsion at
 
 ## How many coats?
 
-One coat is enough when you are refreshing the same colour on a sound, previously painted wall. The first coat is really a touch-up and a refresh in one.
+One coat is enough when you are refreshing the same colour on a sound, previously painted wall. One coat refreshes the colour on a sound, previously painted wall.
 
 Two coats is the right plan when you are changing colour, especially dark over light or light over dark, painting new drywall or bare plaster, or painting a surface that has never been painted. The second coat evens out the colour and gives the finish its proper durability.
 
@@ -73,10 +73,10 @@ These figures use 8 ft ceilings, gross wall area with doors and windows left in 
 
 | Room | Wall area | 1 coat | 2 coats | Buy for 2 coats |
 | --- | --- | --- | --- | --- |
-| 10 x 10 ft | 320 sq ft | 1.01 gal | 2.01 gal | 3 gallons |
+| 10 x 10 ft | 320 sq ft | 1.01 gal | 2.01 gal | 2 gallons and 1 quart |
 | 12 x 12 ft | 384 sq ft | 1.21 gal | 2.41 gal | 3 gallons |
 | 12 x 14 ft | 416 sq ft | 1.31 gal | 2.61 gal | 3 gallons |
-| 14 x 16 ft | 480 sq ft | 1.51 gal | 3.02 gal | 4 gallons |
+| 14 x 16 ft | 480 sq ft | 1.51 gal | 3.02 gal | 3 gallons and 1 quart |
 
 If the exact figure is only just over a whole gallon, a quart usually covers the difference. A gallon is 4 quarts, so 2.01 gallons is 2 gallons and almost nothing extra. Buying a third gallon for 0.01 gallons is only worth it if you want touch-up paint, which is often a good idea anyway.
 
@@ -84,7 +84,7 @@ If the exact figure is only just over a whole gallon, a quart usually covers the
 
 Ceilings are not walls, and this guide's wall figures do not include them. A ceiling is the floor area of the room. A 12 ft by 12 ft ceiling is 144 sq ft, which needs about 0.91 gallons for two coats at 350 sq ft per gallon with waste, so buy 1 gallon of ceiling paint. Ceiling paint is flatter than wall paint and hides marks better, so use the right product.
 
-Trim, skirting boards and door frames are small areas. A whole house of trim rarely needs more than a quart or a litre of trim paint, but it needs a different finish, usually eggshell, satin or gloss. Do not try to stretch wall paint over trim. It will not look right and it will not wear well.
+Trim, skirting boards (baseboards in the US) and door frames are small areas. A whole house of trim rarely needs more than a quart or a litre of trim paint, but it needs a different finish, usually eggshell, satin or gloss. Do not try to stretch wall paint over trim. It will not look right and it will not wear well.
 
 Doors are about 21 sq ft each, windows about 15 sq ft each, if you want to deduct them. In practice, most people leave them in. The paint saved is roughly the paint you want spare for touch-ups.
 
@@ -99,7 +99,7 @@ UK paint is sold in 1, 2.5, 5 and 10 litre tins. At a working rate of 12 sq m pe
 | 5 litres | 30 sq m |
 | 10 litres | 60 sq m |
 
-A typical 4 m by 3.5 m bedroom needs about 5.4 litres for two coats, so a 5 litre tin plus a 1 litre tin is the right buy. A 12 ft by 12 ft room in the US needs about 2.41 gallons for two coats, which is 9.1 litres, so a 10 litre tin is the UK equivalent.
+A typical 4 m by 3.5 m bedroom needs about 6.0 litres for two coats including 10 percent waste, so a 5 litre tin plus a 1 litre tin is the right buy. A 12 ft by 12 ft room in the US needs about 2.41 gallons for two coats, which is 9.1 litres, so a 10 litre tin is the UK equivalent.
 
 Buy all the paint for one room from the same batch if you can. Colour can vary slightly between batches, and a tin bought months later for a touch-up may not match exactly.
 
@@ -119,7 +119,7 @@ The fifth mistake is using wall paint on the ceiling, or skipping primer on new 
 
 ### How much paint do I need for a 12x12 room?
 
-About 2.41 gallons for two coats, so buy 3 gallons, or 2 gallons and 1 quart. That is for 384 sq ft of wall area at 350 sq ft per gallon with 10 percent waste. One coat is about 1.21 gallons.
+About 2.41 gallons for two coats, so buy 3 gallons, or 2 gallons and 2 quarts. That is for 384 sq ft of wall area at 350 sq ft per gallon with 10 percent waste. One coat is about 1.21 gallons.
 
 ### How many square feet does a gallon of paint cover?
 

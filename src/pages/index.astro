@@ -4,7 +4,7 @@ import CalcIcon from '../components/CalcIcon.astro';
 import site from '../data/site.json';
 import calcs from '../data/calculators.json';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 const websiteSchema = {
   "@type": "WebSite",
   "name": site.siteName,
@@ -21,7 +21,7 @@ const cards = [
   { slug: 'concrete', cat: 'outdoor groundwork', meta: 'Cubic yards · bags', cta: 'Calculate concrete' },
 ];
 ---
-<Base title="Home Materials Calculators — Deck Stain, Wallpaper, Paver, Paint, Concrete" description={site.description} schema={websiteSchema}>
+<Base title="Home Materials Calculators" description={site.description} schema={websiteSchema}>
 <section class="hero">
 <span class="eyebrow rise">Free · No sign-up · US &amp; UK</span>
 <h1 class="rise d1">How much material do you <em>actually</em> need?</h1>
@@ -30,7 +30,6 @@ const cards = [
 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
 <label for="calc-search" class="small" style="position:absolute;left:-9999px">Search calculators</label>
 <input id="calc-search" type="search" placeholder="Search calculators — try “paint”, “deck” or “concrete”…" autocomplete="off" />
-<a class="btn amber" href="/calculators/">Browse all</a>
 </div>
 <div class="hero-actions rise d3">
 <a class="btn" href="/calculators/deck-stain/">Start with deck stain</a>
@@ -40,7 +39,7 @@ const cards = [
 <div><strong>5</strong>free calculators</div>
 <div><strong>US + UK</strong>imperial &amp; metric</div>
 <div><strong>0</strong>sign-ups or accounts</div>
-<div><strong>10% waste</strong>already included</div>
+<div><strong>5–10%</strong>spare allowed for</div>
 </div>
 <p class="hero-note">Coverage rates are standard ranges from product labels, shown on each calculator page.</p>
 </section>
@@ -76,7 +75,7 @@ const cards = [
 <div class="steps">
 <div class="step"><span class="num">1</span><h3>Measure your space</h3><p>Measure in feet or metres, whichever tape you have.</p></div>
 <div class="step"><span class="num">2</span><h3>Enter the numbers</h3><p>The calculator updates live as you type or slide.</p></div>
-<div class="step"><span class="num">3</span><h3>Buy the shopping list</h3><p>With 5–10% spare already added where it matters.</p></div>
+<div class="step"><span class="num">3</span><h3>Buy the shopping list</h3><p>With 5–10% spare allowed for where it matters — the concrete calculator shows net volume and tells you to add it.</p></div>
 </div>
 </section>
 
@@ -86,9 +85,9 @@ const cards = [
 <div class="trust-item"><span class="tick">✓</span><p><strong>Formulas shown on every page.</strong> No black box, you can check the maths yourself.</p></div>
 <div class="trust-item"><span class="tick">✓</span><p><strong>Worked examples included.</strong> Each calculator walks through a real example.</p></div>
 <div class="trust-item"><span class="tick">✓</span><p><strong>US and UK units.</strong> Switch between feet, gallons, metres and litres in one tap.</p></div>
-<div class="trust-item"><span class="tick">✓</span><p><strong>Private by design.</strong> Calculations run in your browser, nothing is sent anywhere.</p></div>
+<div class="trust-item"><span class="tick">✓</span><p><strong>Private by design.</strong> Calculations run in your browser, and the numbers you type are never sent to us.</p></div>
 </div>
-<p class="hint">Coverage rates are standard ranges from product labels, shown on each calculator page. They vary by brand, wood and surface. Always check the label on the tin or bag you buy.</p>
+<p class="hint">They vary by brand, wood and surface. Always check the label on the tin or bag you buy.</p>
 </section>
 
 <section aria-labelledby="blog">

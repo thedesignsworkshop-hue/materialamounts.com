@@ -1,1 +1,42 @@
-{"concrete":{"bag60YieldCuFt":0.45,"bag80YieldCuFt":0.6,"seoDescription":"Free concrete calculator. Enter slab length, width and depth, and get cubic yards, 60 lb bags and 80 lb bags needed.","seoTitle":"Concrete Calculator — Cubic Yards and Bags | Material Amounts","title":"Concrete Calculator"},"deck-stain":{"affiliateNote":"","coverageRoughSqFtPerGal":200,"coverageSmoothSqFtPerGal":300,"seoDescription":"Free deck stain calculator. Enter deck size, railings and stairs, choose smooth or rough wood, and get gallons, quarts and cans needed, with 10% waste.","seoTitle":"Deck Stain Calculator — How Much Stain Do I Need? | Material Amounts","title":"Deck Stain Calculator","wastePercent":10},"paint":{"coverageSqFtPerGal":350,"seoDescription":"Free paint calculator. Enter wall area and coats, at 350 sq ft per gallon, and get gallons and litres needed.","seoTitle":"Paint Calculator — How Much Paint for a Room? | Material Amounts","title":"Paint Calculator"},"paver":{"baseDepthIn":4,"beddingSandDepthIn":1,"seoDescription":"Free paver calculator. Enter patio area and paver size, and get pavers needed, gravel base in tons, bedding sand and polymeric sand.","seoTitle":"Paver Calculator — Pavers, Gravel Base and Sand | Material Amounts","title":"Paver Calculator","wastePercent":5},"wallpaper":{"rollLengthFtUS":33,"rollLengthMEU":10.05,"rollWidthCmEU":53,"rollWidthInUS":20.5,"seoDescription":"Free wallpaper calculator using the strip method. Enter wall size, doors and windows, roll size and pattern repeat, and get strips per roll and rolls needed.","seoTitle":"Wallpaper Calculator — Rolls Needed by the Strip Method | Material Amounts","sparePercent":10,"title":"Wallpaper Calculator"}}
+{
+  "concrete": {
+    "bag60YieldCuFt": 0.45,
+    "bag80YieldCuFt": 0.6,
+    "seoDescription": "Free concrete calculator. Enter slab length, width and depth, and get cubic yards, 60 lb bags and 80 lb bags needed.",
+    "seoTitle": "Concrete Calculator — Yards and Bags",
+    "title": "Concrete Calculator"
+  },
+  "deck-stain": {
+    "affiliateNote": "",
+    "coverageRoughSqFtPerGal": 200,
+    "coverageSmoothSqFtPerGal": 300,
+    "seoDescription": "Free deck stain calculator. Enter deck size, railings and stairs, choose smooth or rough wood, and get gallons, quarts and cans needed, with 10% waste.",
+    "seoTitle": "Deck Stain Calculator — How Much Stain?",
+    "title": "Deck Stain Calculator",
+    "wastePercent": 10
+  },
+  "paint": {
+    "coverageSqFtPerGal": 350,
+    "seoDescription": "Free paint calculator. Enter wall area and coats, at 350 sq ft per gallon, and get gallons and litres needed.",
+    "seoTitle": "Paint Calculator — How Much Paint?",
+    "title": "Paint Calculator"
+  },
+  "paver": {
+    "baseDepthIn": 4,
+    "beddingSandDepthIn": 1,
+    "seoDescription": "Free paver calculator. Enter patio area and paver size, and get pavers needed, gravel base in tons, bedding sand and polymeric sand.",
+    "seoTitle": "Paver Calculator — Pavers and Base",
+    "title": "Paver Calculator",
+    "wastePercent": 5
+  },
+  "wallpaper": {
+    "rollLengthFtUS": 33,
+    "rollLengthMEU": 10.05,
+    "rollWidthCmEU": 53,
+    "rollWidthInUS": 20.5,
+    "seoDescription": "Free wallpaper calculator using the strip method. Enter wall size, doors and windows, roll size and pattern repeat, and get strips per roll and rolls needed.",
+    "seoTitle": "Wallpaper Calculator — Rolls Needed",
+    "sparePercent": 10,
+    "title": "Wallpaper Calculator"
+  }
+}

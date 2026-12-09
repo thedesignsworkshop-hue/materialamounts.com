@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-const { title, description, canonical, type, breadcrumbs, schema, noSchema } = Astro.props;
+const { title, description, canonical, type, breadcrumbs, schema, noSchema, noIndex } = Astro.props;
 const pageTitle = title ? (title.includes(site.siteName) ? title : `${title} | ${site.siteName}`) : `${site.siteName} — ${site.tagline}`;
 const pageDesc = description || site.description;
 const url = canonical || Astro.url.href;
@@ -26,6 +26,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{pageTitle}</title>
 <meta name="description" content={pageDesc} />
+{noIndex && <meta name="robots" content="noindex" />}
+<meta name="theme-color" content="#0e4d2e" />
 <link rel="canonical" href={url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDesc} />
@@ -118,7 +120,11 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
   function syncRange(range, input){
     var v = parseFloat(input.value) || 0;
     var max = parseFloat(range.max);
-    if (v > max) range.max = Math.ceil(v);
+    if (v > max) {
+      range.max = Math.ceil(v);
+      var labs = range.parentNode.querySelectorAll('.range-labels span');
+      if (labs.length >= 2) labs[1].textContent = range.max;
+    }
     range.value = v;
   }
   $$('input[data-slider]').forEach(function(input){
@@ -129,7 +135,8 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
     /* Keep the original US range so a unit toggle can rescale the slider
        (and its end labels) to metric and back without losing the scale. */
     range.dataset.omin = min; range.dataset.omax = max; range.dataset.ostep = step;
-    range.setAttribute('aria-label', (input.getAttribute('aria-label') || input.id || 'value') + ' slider');
+    var lab = input.closest('.field') && input.closest('.field').querySelector('label');
+    range.setAttribute('aria-label', (lab ? lab.innerText.trim() : (input.getAttribute('aria-label') || input.id || 'value')) + ' slider');
     range.className = 'field-slider';
     input.parentNode.insertBefore(range, input.nextSibling);
     var labels = document.createElement('div');
@@ -233,7 +240,15 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
             f.dispatchEvent(new Event('change', { bubbles: true }));
           }
         });
-        $$('[data-preset]').forEach(function(b){ b.classList.remove('active'); });
+        $$('[data-preset]').forEach(function(b){
+          b.classList.remove('active');
+          var vals = {};
+          try { vals = JSON.parse(b.getAttribute('data-preset') || '{}'); } catch(e) { vals = {}; }
+          var keys = Object.keys(vals);
+          if (keys.length && keys.every(function(id){ return defaults[id] !== undefined && String(defaults[id]) === String(vals[id]); })) {
+            b.classList.add('active');
+          }
+        });
       });
     });
   });

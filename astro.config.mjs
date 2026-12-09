@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Site URL is a placeholder until materialamounts.com is bought and connected by the owner.
-// Change this to https://materialamounts.com after the domain is live.
+// Site URL: live domain, connected 9 Dec 2026.
 export default defineConfig({
   site: 'https://materialamounts.com',
   output: 'static',

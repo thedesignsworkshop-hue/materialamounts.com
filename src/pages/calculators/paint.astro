@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.paint;
-const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much paint do I need for a room?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall (length times height) and add the areas together. At 350 sq ft per gallon, a 400 sq ft room needs about 2.51 gallons for two coats with 10 percent waste, so buy 3 gallons."}},{"@type":"Question","name":"Does paint coverage change with colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Light colours over a similar shade often need less. Check the tin and allow an extra coat for a big colour change."}},{"@type":"Question","name":"Should I deduct doors and windows?","acceptedAnswer":{"@type":"Answer","text":"You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups, and the calculator already adds 10 percent waste."}}]};
+const howto = {"@type":"HowTo","name":"How to calculate paint","step":[{"@type":"HowToStep","text":"Measure each wall (length times height) and add the areas together."},{"@type":"HowToStep","text":"Divide wall area by 350 sq ft per gallon."},{"@type":"HowToStep","text":"Multiply by coats and add 10 percent waste."},{"@type":"HowToStep","text":"Buy the rounded-up amount in whole gallons."}]};
+const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much paint do I need for a room?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall (length times height) and add the areas together. At 350 sq ft per gallon, 400 sq ft of wall area needs about 2.51 gallons for two coats with 10 percent waste, so buy 3 gallons."}},{"@type":"Question","name":"Does paint coverage change with colour?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Light colours over a similar shade often need less. Check the tin and allow an extra coat for a big colour change."}},{"@type":"Question","name":"Should I deduct doors and windows?","acceptedAnswer":{"@type":"Answer","text":"You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups, and the calculator already adds 10 percent waste."}}]};
 ---
-<Base title={c.seoTitle} description={c.seoDescription} schema={faq} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Paint Calculator", url: "https://materialamounts.com/calculators/paint/" }]}>
-<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Paint</p>
+<Base title={c.seoTitle} description={c.seoDescription} schema={[faq, howto]} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Paint Calculator", url: "https://materialamounts.com/calculators/paint/" }]}>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Paint</li></ol></nav>
 <div class="page-head">
 <div class="icon-tile icon-paint"><CalcIcon kind="paint" /></div>
 <div>
@@ -14,26 +15,27 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <p class="lede">Wall area and coats, at 350 sq ft per gallon. 10% waste included.</p>
 </div>
 </div>
-<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / gallons</button><button id="btn-uk" type="button">UK — m / litres</button></div>
+<div class="toggle" role="group" aria-label="Units"><button id="btn-us" class="active" type="button" aria-pressed="true">US — ft / gallons</button><button id="btn-uk" type="button" aria-pressed="false">UK — m / litres</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your room</h2>
-<p class="step-hint">Add up the wall areas: each wall is length × height. Leave doors and windows in as spare, or deduct them.</p>
+<p class="step-hint" id="step1-hint">Add up the wall areas: each wall is length × height. Leave doors and windows in as spare, or deduct them.</p>
 <div class="presets"><span class="lbl">Quick room:</span>
-<button class="preset" type="button" data-preset='{"area":"250"}'>Small room · 250 sq ft</button>
-<button class="preset active" type="button" data-preset='{"area":"400"}'>Medium room · 400 sq ft</button>
-<button class="preset" type="button" data-preset='{"area":"600"}'>Large room · 600 sq ft</button>
+<button class="preset" type="button" data-preset='{"area":"250","coats":"2"}'>Small room · 250 sq ft</button>
+<button class="preset active" type="button" data-preset='{"area":"400","coats":"2"}'>Medium room · 400 sq ft</button>
+<button class="preset" type="button" data-preset='{"area":"600","coats":"2"}'>Large room · 600 sq ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" data-slider="0:2000:10" data-uk-factor="0.092903" /></div>
+<div class="field"><label for="area">Wall area <span class="u">sq ft</span></label><input id="area" type="number" min="0" step="0.01" value="400" data-slider="0:2000:10" data-uk-factor="0.092903" aria-describedby="step1-hint area-hint" /></div>
 <div class="field"><label for="coats">Coats</label><select id="coats"><option value="1">1 coat</option><option value="2" selected>2 coats</option></select></div>
 </div>
-<p class="field-hint">Tip: measure each wall (length × height) and add the areas together. Deduct large windows and doors if you like, or leave them in as spare.</p>
+<p class="field-hint" id="area-hint">Tip: measure each wall (length × height) and add the areas together. Deduct large windows and doors if you like, or leave them in as spare.</p>
 </div>
 </form>
-<div class="results" aria-live="polite">
+<div class="results">
+<h2 class="visually-hidden">Your result</h2>
 <p class="result-eyebrow">Your shopping list</p>
-<div class="result-hero"><p class="big" id="out">—</p></div>
+<div class="result-hero"><p class="big" id="out" aria-live="polite" aria-atomic="true">—</p></div>
 <p class="result-sub">Rounded up to whole cans, with 10% waste included.</p>
 <div class="result-actions">
 <button class="btn amber small" type="button" data-copy="#out, #list">Copy results</button>
@@ -56,7 +58,7 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How muc
 <p>Measure each wall, length times height, and add the areas together. Deduct large windows and doors if you like, or leave them in as spare. Buy full gallons where you can: paint colour can vary slightly between batches, and the spare is useful for touch-ups. For a big colour change, plan on the extra coat the calculator already counts.</p>
 </div>
 <div class="faq content-card"><h2>Frequently asked questions</h2>
-<details><summary>How much paint do I need for a room?</summary><p>Measure each wall and add the areas. A 400 sq ft room needs about 2.51 gallons for two coats with waste, so buy 3 gallons.</p></details>
+<details><summary>How much paint do I need for a room?</summary><p>Measure each wall and add the areas. 400 sq ft of wall area needs about 2.51 gallons for two coats with waste, so buy 3 gallons.</p></details>
 <details><summary>Does paint coverage change with colour?</summary><p>Yes. Dark colours over light walls, and unpainted or porous surfaces, usually need more paint than the label coverage. Check the tin.</p></details>
 <details><summary>Should I deduct doors and windows?</summary><p>You can, but it is often simpler to leave them in. The area they save is roughly the spare you want for touch-ups.</p></details></div>
 <div class="content-card">
@@ -93,17 +95,18 @@ function calc(){
   const coats=parseFloat($('coats').value);
   const g=areaSqFt/350*coats*1.10, litres=g*3.78541, cans=Math.ceil(g);
   if(mode==='us'){
-    $('out').textContent='Buy: '+g.toFixed(2)+' gallons ('+litres.toFixed(1)+' litres)';
-    $('list').innerHTML='<li>Exact: '+g.toFixed(2)+' gallons / '+(g*4).toFixed(1)+' quarts</li><li>Coverage: 350 sq ft/gal · Coats: '+coats+' · Waste: 10%</li>';
+    $('out').textContent='Buy: '+cans+' gallon'+(cans>1?'s':'')+' ('+g.toFixed(2)+' gallons / '+litres.toFixed(1)+' litres)';
+    $('list').innerHTML='<li>Buy: '+cans+' gallon can'+(cans>1?'s':'')+'</li><li>Exact: '+g.toFixed(2)+' gallons / '+(g*4).toFixed(1)+' quarts</li><li>Coverage: 350 sq ft/gal · Coats: '+coats+' · Waste: 10%</li>';
   } else {
-    $('out').textContent='Buy: '+litres.toFixed(1)+' litres ('+cans+' approx gallon can'+(cans>1?'s':'')+')';
+    var tin=[1,2.5,5,10].filter(function(t){ return t>=litres; })[0]||Math.ceil(litres/5)*5;
+    $('out').textContent='Buy: '+litres.toFixed(1)+' litres — buy a '+tin+' L tin';
     $('list').innerHTML='<li>Exact: '+litres.toFixed(1)+' litres / '+g.toFixed(2)+' gallons</li><li>Area: '+(areaSqFt*0.092903).toFixed(1)+' sq m ('+areaSqFt.toFixed(0)+' sq ft)</li><li>Coverage: 350 sq ft/gal ('+(350*0.092903/3.78541).toFixed(1)+' sq m/L) · Coats: '+coats+' · Waste: 10%</li>';
   }
 }
-$('area').addEventListener('input',()=>{ const v=parseFloat($('area').value)||0; areaSqFt = mode==='us' ? v : v/0.092903; calc(); });
+$('area').addEventListener('input',()=>{ let v=parseFloat($('area').value)||0; if(v<0){ v=0; $('area').value='0'; } areaSqFt = mode==='us' ? v : v/0.092903; calc(); });
 $('coats').addEventListener('input',calc);
-$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('area').value=(areaSqFt*0.092903).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='sq m');presetLabels();calc();}});
-$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('area').value=fmt(areaSqFt);document.querySelectorAll('.u').forEach(e=>e.textContent='sq ft');presetLabels();calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-uk').setAttribute('aria-pressed','true');$('btn-us').classList.remove('active');$('btn-us').setAttribute('aria-pressed','false');$('area').value=(areaSqFt*0.092903).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='sq m');presetLabels();calc();}});
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-us').setAttribute('aria-pressed','true');$('btn-uk').classList.remove('active');$('btn-uk').setAttribute('aria-pressed','false');$('area').value=fmt(areaSqFt);document.querySelectorAll('.u').forEach(e=>e.textContent='sq ft');presetLabels();calc();}});
 calc();
 </script>
 </Base>

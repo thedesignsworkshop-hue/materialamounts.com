@@ -7,7 +7,7 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await post.render();
-const allPosts = (await getCollection('blog')).filter((p) => p.slug !== post.slug);
+const allPosts = (await getCollection('blog')).filter((p) => p.slug !== post.slug).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
 const byTag = allPosts.filter((p) => (p.data.tags || []).some((t) => (post.data.tags || []).includes(t)));
 const related = [...byTag, ...allPosts.filter((p) => !byTag.includes(p))].slice(0, 3);
 const url = `https://materialamounts.com/blog/${post.slug}/`;

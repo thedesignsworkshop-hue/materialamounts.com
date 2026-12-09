@@ -1,5 +1,5 @@
 ---
-title: "How Much Concrete Do I Need? Slabs, Bags and Cubic Yards Explained"
+title: "How Much Concrete Do I Need?"
 description: "How much concrete for a slab, in cubic yards and bags. Worked examples, a slab table, and when bags stop making sense and ready-mix wins."
 pubDate: 2026-12-09
 author: "Material Amounts"
@@ -37,7 +37,7 @@ A driveway slab 20 ft by 12 ft, 6 in thick:
 
 20 × 12 × 6 ÷ 12 = 120 cu ft. Divide by 27 and that is 4.44 cu yd.
 
-Bags: 120 ÷ 0.60 = 200 bags of 80 lb mix, or 120 ÷ 0.45 = 267 bags of 60 lb mix. That is about 12,000 lb of dry mix to carry, open and mix by hand. Nobody should do that. This is a ready-mix job, and the calculator says so. Order 4.44 cu yd, rounded up to 4.5 cu yd, and add 5 to 10 percent for uneven ground.
+Bags: 120 ÷ 0.60 = 200 bags of 80 lb mix, or 120 ÷ 0.45 = 267 bags of 60 lb mix. That is about 16,000 lb of dry mix to carry, open and mix by hand. Nobody should do that. This is a ready-mix job, and the calculator says so. Order 4.44 cu yd plus 5 to 10 percent for uneven ground, so order 4.75 to 5.0 cu yd (rounded up to the nearest quarter yard).
 
 ## Common slabs at a glance
 
@@ -76,7 +76,7 @@ Ready-mix is ordered in cubic yards, usually rounded up to the nearest quarter y
 
 ## How thick should the slab be?
 
-Four inches is the common range for a patio, a path or a shed floor. Six inches is common for a driveway or anywhere a vehicle parks. Thicker slabs need more concrete, so check the depth for your use before you order. A 10 ft by 10 ft slab at 6 in needs 1.85 cu yd, half as much again as the same slab at 4 in.
+Four inches is the usual thickness for a patio, a path or a shed floor. Six inches is common for a driveway or anywhere a vehicle parks. Thicker slabs need more concrete, so check the depth for your use before you order. A 10 ft by 10 ft slab at 6 in needs 1.85 cu yd, half as much again as the same slab at 4 in.
 
 Depth is measured after the concrete is placed, not the depth of the hole you dug. The sub-base sits below the slab, so the formwork needs to be set to the finished slab depth. If your ground is soft, a thicker sub-base matters more than a thicker slab. Ask a local supplier if you are unsure.
 
@@ -84,7 +84,7 @@ Depth is measured after the concrete is placed, not the depth of the hole you du
 
 In the UK, concrete is ordered by the cubic metre, and bagged mix comes in 20 kg and 25 kg sacks. The formula is the same: length × width × depth, all in metres.
 
-The 10 ft by 10 ft slab at 4 in is 3.05 m by 3.05 m by 0.10 m, which is 0.94 cu m. A 25 kg bag of general-purpose concrete yields about 0.012 cu m, so that slab needs about 79 bags of 25 kg mix. A 20 kg bag yields about 0.009 cu m, so about 105 bags. Those yields are typical figures and vary by product, so check the sack.
+The 10 ft by 10 ft slab at 4 in is 3.05 m by 3.05 m by 0.102 m, which is 0.94 cu m. A 25 kg bag of general-purpose concrete yields about 0.012 cu m, so that slab needs about 79 bags of 25 kg mix. A 20 kg bag yields about 0.009 cu m, so about 105 bags. Those yields are typical figures and vary by product, so check the sack.
 
 A 25 kg bag count of 79 is already a lot of lifting. In the UK, the practical line is similar: under about 0.5 cu m, bags are practical. Over about 1 cu m, ready-mix wins. UK ready-mix is typically around £100 to £150 per cubic metre delivered, depending on region and specification, and most suppliers deliver from 1 cu m upwards, often with a minimum order.
 

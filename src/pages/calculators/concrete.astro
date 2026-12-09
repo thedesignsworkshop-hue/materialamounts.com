@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.concrete;
+const howto = {"@type":"HowTo","name":"How to calculate concrete","step":[{"@type":"HowToStep","text":"Measure slab length, width and depth."},{"@type":"HowToStep","text":"Multiply to get cubic feet, then divide by 27 for cubic yards."},{"@type":"HowToStep","text":"Divide cubic feet by bag yield for bag counts."},{"@type":"HowToStep","text":"Add 5 to 10 percent extra for uneven ground."}]};
 const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I buy ready-mix concrete or bags?","acceptedAnswer":{"@type":"Answer","text":"Bags suit small jobs. Ready-mix delivery is usually cheaper and easier once you need more than about 1 cubic yard, because mixing dozens of bags by hand is slow and the mix can vary."}},{"@type":"Question","name":"How much extra concrete should I order?","acceptedAnswer":{"@type":"Answer","text":"Add 5 to 10 percent extra for uneven ground, formwork that is not perfectly level, and spillage. It is far cheaper than a second delivery for a small shortfall."}},{"@type":"Question","name":"How thick should a concrete slab be?","acceptedAnswer":{"@type":"Answer","text":"A common range is 4 inches for a patio or path and 6 inches for a driveway. Thicker slabs need more concrete, so check the depth for your use before you order."}}]};
 ---
-<Base title={c.seoTitle} description={c.seoDescription} schema={faq} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Concrete Calculator", url: "https://materialamounts.com/calculators/concrete/" }]}>
-<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Concrete</p>
+<Base title={c.seoTitle} description={c.seoDescription} schema={[faq, howto]} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Concrete Calculator", url: "https://materialamounts.com/calculators/concrete/" }]}>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Concrete</li></ol></nav>
 <div class="page-head">
 <div class="icon-tile icon-concrete"><CalcIcon kind="concrete" /></div>
 <div>
@@ -14,27 +15,28 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should 
 <p class="lede">Slab volume in cubic yards, plus 60 lb and 80 lb bags.</p>
 </div>
 </div>
-<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
+<div class="toggle" role="group" aria-label="Units"><button id="btn-us" class="active" type="button" aria-pressed="true">US — ft / in</button><button id="btn-uk" type="button" aria-pressed="false">UK — m / mm</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your slab</h2>
-<p class="step-hint">Measure in feet, or tap UK above for metres. 4 in suits a patio, 6 in a driveway.</p>
+<p class="step-hint" id="step1-hint">Measure in feet, or tap UK above for metres. 4 in suits a patio, 6 in a driveway.</p>
 <div class="presets"><span class="lbl">Quick slab:</span>
-<button class="preset active" type="button" data-preset='{"l":"10","w":"10"}'>Patio 10 × 10 ft</button>
-<button class="preset" type="button" data-preset='{"l":"20","w":"12"}'>Driveway 20 × 12 ft</button>
-<button class="preset" type="button" data-preset='{"l":"10","w":"4"}'>Path 10 × 4 ft</button>
+<button class="preset active" type="button" data-preset='{"l":"10","w":"10","d":"4"}'>Patio 10 × 10 ft</button>
+<button class="preset" type="button" data-preset='{"l":"20","w":"12","d":"6"}'>Driveway 20 × 12 ft</button>
+<button class="preset" type="button" data-preset='{"l":"10","w":"4","d":"4"}'>Path 10 × 4 ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
+<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" data-uk-factor="0.3048" aria-describedby="step1-hint" /></div>
 <div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
 </div>
-<div class="field"><label for="d">Depth (in)</label><select id="d"><option value="4">4 in — patio / path</option><option value="6">6 in — driveway</option><option value="3">3 in</option><option value="8">8 in</option></select></div>
-<p class="field-hint">Add 5–10% extra for uneven ground. Ready-mix delivery is usually cheaper for more than about 1 cubic yard.</p>
+<div class="field"><label for="d">Depth (<span class="u-mm">in</span>)</label><select id="d" aria-describedby="depth-hint"><option value="4">4 in — patio / path</option><option value="6">6 in — driveway</option><option value="3">3 in</option><option value="8">8 in</option></select></div>
+<p class="field-hint" id="depth-hint">Add 5–10% extra for uneven ground. Ready-mix delivery is usually cheaper for more than about 1 cubic yard.</p>
 </div>
 </form>
-<div class="results" aria-live="polite">
+<div class="results">
+<h2 class="visually-hidden">Your result</h2>
 <p class="result-eyebrow">Your shopping list</p>
-<div class="result-hero"><p class="big" id="out">—</p></div>
+<div class="result-hero"><p class="big" id="out" aria-live="polite" aria-atomic="true">—</p></div>
 <p class="result-sub">Volume, plus bag counts for both common bag sizes.</p>
 <div class="result-actions">
 <button class="btn amber small" type="button" data-copy="#out, #list">Copy results</button>
@@ -90,23 +92,27 @@ function presetLabels(){
       : presetOrig[i];
   });
 }
+function depthOptions(uk){
+  var labels={'3':'','4':' — patio / path','6':' — driveway','8':''};
+  Array.from($('d').options).forEach(function(o){ var v=parseFloat(o.value); o.textContent = uk ? Math.round(v*25.4)+' mm'+labels[String(v)] : v+' in'+labels[String(v)]; });
+}
 function calc(){
   const L=ft.l, W=ft.w;
   const d=parseFloat($('d').value), cu=L*W*d/12, yd=cu/27;
   if(mode==='us'){
     $('out').textContent='Buy: '+yd.toFixed(2)+' cubic yards';
-    $('list').innerHTML='<li>Volume: '+cu.toFixed(1)+' cu ft ('+(cu*0.0283168).toFixed(2)+' cu m)</li><li>60 lb bags: '+Math.ceil(cu/0.45)+' · 80 lb bags: '+Math.ceil(cu/0.6)+'</li><li>Depth: '+d+' in</li>';
+    $('list').innerHTML='<li>Volume: '+cu.toFixed(2)+' cu ft ('+(cu*0.0283168).toFixed(2)+' cu m)</li><li>60 lb bags: '+Math.ceil(cu/0.45)+' · 80 lb bags: '+Math.ceil(cu/0.6)+'</li><li>Depth: '+d+' in</li>';
   } else {
     $('out').textContent='Buy: '+(yd*0.764555).toFixed(2)+' cubic metres ('+yd.toFixed(2)+' cubic yards)';
-    $('list').innerHTML='<li>Volume: '+(cu*0.0283168).toFixed(2)+' cu m ('+cu.toFixed(1)+' cu ft)</li><li>60 lb bags: '+Math.ceil(cu/0.45)+' · 80 lb bags: '+Math.ceil(cu/0.6)+'</li><li>Depth: '+(d*25.4).toFixed(0)+' mm ('+d+' in)</li>';
+    $('list').innerHTML='<li>Volume: '+(cu*0.0283168).toFixed(2)+' cu m ('+cu.toFixed(2)+' cu ft)</li><li>60 lb bags: '+Math.ceil(cu/0.45)+' · 80 lb bags: '+Math.ceil(cu/0.6)+'</li><li>Depth: '+(d*25.4).toFixed(0)+' mm ('+d+' in)</li><li>UK bagged mix is sold in 25 kg bags — check the yield on the sack.</li>';
   }
 }
 document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',()=>{
-  if(e.id==='l'||e.id==='w'){ const v=parseFloat(e.value)||0; ft[e.id]= mode==='us' ? v : v/0.3048; }
+  if(e.id==='l'||e.id==='w'){ let v=parseFloat(e.value)||0; if(v<0){ v=0; e.value='0'; } ft[e.id]= mode==='us' ? v : v/0.3048; }
   calc();
 }));
-$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('l').value=(ft.l*0.3048).toFixed(2);$('w').value=(ft.w*0.3048).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='m');presetLabels();calc();}});
-$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('l').value=fmt(ft.l);$('w').value=fmt(ft.w);document.querySelectorAll('.u').forEach(e=>e.textContent='ft');presetLabels();calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-uk').setAttribute('aria-pressed','true');$('btn-us').classList.remove('active');$('btn-us').setAttribute('aria-pressed','false');$('l').value=(ft.l*0.3048).toFixed(2);$('w').value=(ft.w*0.3048).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='m');document.querySelectorAll('.u-mm').forEach(e=>e.textContent='mm');depthOptions(true);presetLabels();calc();}});
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-us').setAttribute('aria-pressed','true');$('btn-uk').classList.remove('active');$('btn-uk').setAttribute('aria-pressed','false');$('l').value=fmt(ft.l);$('w').value=fmt(ft.w);document.querySelectorAll('.u').forEach(e=>e.textContent='ft');document.querySelectorAll('.u-mm').forEach(e=>e.textContent='in');depthOptions(false);presetLabels();calc();}});
 calc();
 </script>
 </Base>

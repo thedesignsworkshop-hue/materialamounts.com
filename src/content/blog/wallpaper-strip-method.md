@@ -1,5 +1,5 @@
 ---
-title: "Wallpaper Calculator: The Strip Method, Explained With a Worked Example"
+title: "Wallpaper Calculator: The Strip Method"
 description: "How to calculate wallpaper by the strip method. Wall width, roll width, pattern repeat, strips per roll and rolls needed, with a worked example."
 pubDate: 2026-12-09
 author: "Material Amounts"
@@ -37,9 +37,7 @@ A Euro roll is commonly 53 cm wide by 10.05 m long. The same maths applies in me
 
 ## Step 3: strips needed
 
-Divide wall width by roll width, and round up. For a 12 ft wide wall, that is 144 in divided by 20.5 in, which is 7.02. Round up to 8 strips, because you cannot buy part of a strip, and the last strip is a cut strip.
-
-Then add 10 percent spare for mistakes, pattern matching and future repairs. This site adds 10 percent before rounding, so 7.02 times 1.10 is 7.72, rounded up to 8 strips. In this example the spare does not change the count, but on a wider wall it often does.
+Divide wall width by roll width: 144 in divided by 20.5 in is 7.02 strips. Add 10 percent spare before rounding, so 7.02 times 1.10 is 7.72, rounded up to 8 strips, because you cannot buy part of a strip, and the last strip is a cut strip. In this example the spare does not change the count, but on a wider wall it often does.
 
 ## Step 4: rolls needed
 

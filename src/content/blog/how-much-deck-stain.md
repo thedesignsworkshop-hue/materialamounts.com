@@ -1,5 +1,5 @@
 ---
-title: "How Much Deck Stain Do I Need? A Worked Example for a 16x12 Deck"
+title: "How Much Deck Stain Do I Need?"
 description: "How much deck stain for a 16x12 deck, with railings and steps. Smooth vs rough wood, one vs two coats, gallons and litres, with a worked example."
 pubDate: 2026-12-09
 author: "Material Amounts"
@@ -35,7 +35,7 @@ For the example, smooth wood: 254 divided by 300 is 0.85 gallons per coat. Rough
 
 Many stains need two coats for full colour and protection, especially on new wood, weathered wood, or a colour change. Some solid stains and some one-coat products are different. The label is the authority.
 
-Two coats does not mean double the first coat exactly, because the first coat seals the wood and the second coat often goes further. For planning, this site doubles the amount. That is the safe choice for a shopping list.
+Two coats do not mean exactly double the first coat, because the first coat seals the wood and the second coat often goes further. For planning, this site doubles the amount. That is the safe choice for a shopping list.
 
 For the example, smooth wood, two coats: 0.85 times 2 is 1.69 gallons. Rough wood, two coats: 1.27 times 2 is 2.54 gallons.
 

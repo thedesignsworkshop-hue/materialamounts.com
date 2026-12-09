@@ -1,8 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found" description="That page does not exist on Material Amounts. Try one of the free home materials calculators instead." canonical="https://materialamounts.com/" noSchema={true}>
+<Base title="Page not found" description="That page does not exist on Material Amounts. Try one of the free home materials calculators instead." canonical="https://materialamounts.com/" noSchema={true} noIndex={true}>
 <h1>Page not found</h1>
 <p>That page does not exist. Try a calculator:</p>
 <p><a class="btn" href="/calculators/">All calculators</a></p>
+<div class="related">
+<a href="/calculators/deck-stain/">Deck Stain Calculator <span>→</span></a>
+<a href="/calculators/wallpaper/">Wallpaper Calculator <span>→</span></a>
+<a href="/calculators/paver/">Paver Calculator <span>→</span></a>
+<a href="/calculators/paint/">Paint Calculator <span>→</span></a>
+<a href="/calculators/concrete/">Concrete Calculator <span>→</span></a>
+</div>
+<p><a href="/calculators/">Search all calculators →</a></p>
 </Base>

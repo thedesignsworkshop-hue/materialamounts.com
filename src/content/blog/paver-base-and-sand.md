@@ -1,5 +1,5 @@
 ---
-title: "Paver Calculator: How Much Gravel Base and Sand Does a Patio Need?"
+title: "Paver Calculator: Gravel Base and Sand"
 description: "Paver base depth, gravel in tons, bedding sand and polymeric sand for a patio. Worked example for a 12x10 ft patio, with formulas."
 pubDate: 2026-12-09
 author: "Material Amounts"
@@ -31,11 +31,11 @@ Base depth is measured after compaction, not before. Loose gravel compacts down,
 
 ## Gravel base in tons
 
-Volume is area times depth. For the example, 120 sq ft times 4 in divided by 12 is 40 cu ft. Gravel weighs about 100 lb per cu ft, so that is 4,000 lb, or 2.0 tons.
+Volume is area times depth. For the example, 120 sq ft times 4 in divided by 12 is 40 cu ft. Gravel weighs about 100 lb per cu ft, so that is 4,000 lb, or 2.0 US tons (about 1.8 tonnes).
 
 If you choose 6 in instead, the volume is 120 times 6 divided by 12, which is 60 cu ft, or 3.0 tons. That is a 50 percent increase for 2 extra inches, so base depth is a real cost choice.
 
-Gravel density varies by type and moisture. This site uses 100 lb per cu ft as a standard estimate. Your supplier may give a different figure, often in tons per cubic yard. A cubic yard is 27 cu ft, so at 100 lb per cu ft, a cubic yard is about 1.35 tons. Check with your supplier before you order a large amount.
+Gravel density varies by type and moisture. This site uses 100 lb per cu ft as a standard estimate. Your supplier may give a different figure, often in tons per cubic yard. A cubic yard is 27 cu ft, so at 100 lb per cu ft, a cubic yard is about 1.35 US tons (about 1.22 tonnes). Check with your supplier before you order a large amount.
 
 ## Bedding sand
 

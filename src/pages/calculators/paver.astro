@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import CalcIcon from '../../components/CalcIcon.astro';
 import calcs from '../../data/calculators.json';
 const c = calcs.paver;
-const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pavers do I need for a patio?","acceptedAnswer":{"@type":"Answer","text":"Divide patio area by one paver area, then add 5 to 10 percent waste for cuts. This calculator uses 5 percent by default, 10 percent for diagonal patterns."}},{"@type":"Question","name":"How deep should paver base be?","acceptedAnswer":{"@type":"Answer","text":"A common range is 4 to 6 inches of compacted gravel base for a patio, plus 1 inch of bedding sand. Driveways need more. Check local guidance for your soil and use."}}]};
+const howto = {"@type":"HowTo","name":"How to calculate pavers","step":[{"@type":"HowToStep","text":"Measure patio length and width."},{"@type":"HowToStep","text":"Divide patio area by one paver area and add waste."},{"@type":"HowToStep","text":"Order gravel base 4 to 6 in deep plus 1 in bedding sand."},{"@type":"HowToStep","text":"Buy polymeric sand for the joints."}]};
+const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pavers do I need for a patio?","acceptedAnswer":{"@type":"Answer","text":"Divide patio area by one paver area, then add 5 to 10 percent waste for cuts. This calculator uses 5 percent by default, 10 percent for diagonal patterns."}},{"@type":"Question","name":"What is polymeric sand for?","acceptedAnswer":{"@type":"Answer","text":"It fills joints and hardens to resist weeds and washout. Follow the product label."}},{"@type":"Question","name":"How deep should paver base be?","acceptedAnswer":{"@type":"Answer","text":"A common range is 4 to 6 inches of compacted gravel base for a patio, plus 1 inch of bedding sand. Driveways need more. Check local guidance for your soil and use."}}]};
 ---
-<Base title={c.seoTitle} description={c.seoDescription} schema={faq} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Paver Calculator", url: "https://materialamounts.com/calculators/paver/" }]}>
-<p class="breadcrumb"><a href="/">Home</a> / <a href="/calculators/">Calculators</a> / Paver</p>
+<Base title={c.seoTitle} description={c.seoDescription} schema={[faq, howto]} breadcrumbs={[{ name: "Home", url: "https://materialamounts.com/" }, { name: "Calculators", url: "https://materialamounts.com/calculators/" }, { name: "Paver Calculator", url: "https://materialamounts.com/calculators/paver/" }]}>
+<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Paver</li></ol></nav>
 <div class="page-head">
 <div class="icon-tile icon-paver"><CalcIcon kind="paver" /></div>
 <div>
@@ -14,39 +15,40 @@ const faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How man
 <p class="lede">Pavers, gravel base, bedding sand and polymeric sand for a patio or path.</p>
 </div>
 </div>
-<div class="toggle"><button id="btn-us" class="active" type="button">US — ft / in</button><button id="btn-uk" type="button">UK — m / mm</button></div>
+<div class="toggle" role="group" aria-label="Units"><button id="btn-us" class="active" type="button" aria-pressed="true">US — ft / in</button><button id="btn-uk" type="button" aria-pressed="false">UK — m / mm</button></div>
 <div class="calc-layout">
 <form class="calc" id="f" onsubmit="return false">
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">1</span> Your area</h2>
-<p class="step-hint">Measure the patio or path in feet, or tap UK above for metres.</p>
+<p class="step-hint" id="step1-hint">Measure the patio or path in feet, or tap UK above for metres.</p>
 <div class="presets"><span class="lbl">Quick size:</span>
-<button class="preset active" type="button" data-preset='{"l":"12","w":"10"}'>Patio 12 × 10 ft</button>
-<button class="preset" type="button" data-preset='{"l":"20","w":"12"}'>Large patio 20 × 12 ft</button>
-<button class="preset" type="button" data-preset='{"l":"10","w":"4"}'>Path 10 × 4 ft</button>
+<button class="preset active" type="button" data-preset='{"l":"12","w":"10","pl":"12","pw":"12","waste":"5","base":"4"}'>Patio 12 × 10 ft</button>
+<button class="preset" type="button" data-preset='{"l":"20","w":"12","pl":"12","pw":"12","waste":"5","base":"4"}'>Large patio 20 × 12 ft</button>
+<button class="preset" type="button" data-preset='{"l":"10","w":"4","pl":"12","pw":"12","waste":"5","base":"4"}'>Path 10 × 4 ft</button>
 </div>
 <div class="row">
-<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
+<div class="field"><label for="l">Length <span class="u">ft</span></label><input id="l" type="number" min="0" step="0.01" value="12" data-slider="0:40:0.5" data-uk-factor="0.3048" aria-describedby="step1-hint" /></div>
 <div class="field"><label for="w">Width <span class="u">ft</span></label><input id="w" type="number" min="0" step="0.01" value="10" data-slider="0:40:0.5" data-uk-factor="0.3048" /></div>
 </div>
 </div>
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">2</span> Paver size</h2>
-<p class="step-hint">Check the paver label for its real size, including any joint gap.</p>
+<p class="step-hint" id="step2-hint">Check the paver label for its real size, including any joint gap.</p>
 <div class="row">
-<div class="field"><label for="pl">Paver length (in)</label><select id="pl"><option value="12">12 in</option><option value="9">9 in</option><option value="6">6 in</option><option value="8">8 in</option></select></div>
-<div class="field"><label for="pw">Paver width (in)</label><select id="pw"><option value="12">12 in</option><option value="6">6 in</option><option value="9">9 in</option><option value="8">8 in</option></select></div>
+<div class="field"><label for="pl">Paver length (<span class="u-in">in</span>)</label><select id="pl" aria-describedby="step2-hint"><option value="12">12 in</option><option value="9">9 in</option><option value="6">6 in</option><option value="8">8 in</option></select></div>
+<div class="field"><label for="pw">Paver width (<span class="u-in">in</span>)</label><select id="pw"><option value="12">12 in</option><option value="6">6 in</option><option value="9">9 in</option><option value="8">8 in</option></select></div>
 </div>
 </div>
 <div class="calc-step"><h2 class="calc-step-title"><span class="step-num">3</span> Waste &amp; base</h2>
-<p class="step-hint">Diagonal patterns and many cuts need the 10% waste option.</p>
+<p class="step-hint" id="step3-hint">Diagonal patterns and many cuts need the 10% waste option.</p>
 <div class="row">
-<div class="field"><label for="waste">Waste</label><select id="waste"><option value="5">5% — straight pattern</option><option value="10">10% — diagonal / cuts</option></select></div>
-<div class="field"><label for="base">Base depth (in)</label><select id="base"><option value="4">4 in — patio</option><option value="6">6 in — heavier use</option></select></div>
+<div class="field"><label for="waste">Waste</label><select id="waste" aria-describedby="step3-hint"><option value="5">5% — straight pattern</option><option value="10">10% — diagonal / cuts</option></select></div>
+<div class="field"><label for="base">Base depth (<span class="u-mm">in</span>)</label><select id="base"><option value="4">4 in — patio</option><option value="6">6 in — heavier use</option></select></div>
 </div>
 </div>
 </form>
-<div class="results" aria-live="polite">
+<div class="results">
+<h2 class="visually-hidden">Your result</h2>
 <p class="result-eyebrow">Your shopping list</p>
-<div class="result-hero"><p class="big" id="out">—</p></div>
+<div class="result-hero"><p class="big" id="out" aria-live="polite" aria-atomic="true">—</p></div>
 <p class="result-sub">Pavers, base, sand and jointing, with waste included.</p>
 <div class="result-actions">
 <button class="btn amber small" type="button" data-copy="#out, #list">Copy results</button>
@@ -98,6 +100,10 @@ function presetLabels(){
       : presetOrig[i];
   });
 }
+function unitOptions(uk){
+  ['pl','pw'].forEach(function(id){ Array.from($(id).options).forEach(function(o){ var v=parseFloat(o.value); o.textContent = uk ? Math.round(v*2.54)+' cm' : v+' in'; }); });
+  Array.from($('base').options).forEach(function(o){ var v=parseFloat(o.value); var suf = v===4 ? ' — patio' : ' — heavier use'; o.textContent = uk ? Math.round(v*25.4)+' mm'+suf : v+' in'+suf; });
+}
 function calc(){
   const L=ft.l, W=ft.w;
   const area=L*W, pArea=(parseFloat($('pl').value)*parseFloat($('pw').value))/144;
@@ -106,17 +112,17 @@ function calc(){
   const depth=parseFloat($('base').value);
   $('out').textContent='Buy: '+pav+' pavers';
   if(mode==='us'){
-    $('list').innerHTML='<li>Area: '+area.toFixed(0)+' sq ft ('+(area*0.092903).toFixed(1)+' sq m)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+depth+' in</li>';
+    $('list').innerHTML='<li>Area: '+area.toFixed(0)+' sq ft ('+(area*0.092903).toFixed(1)+' sq m)</li><li>Gravel base: '+base.toFixed(1)+' tons · Bedding sand: '+sand.toFixed(1)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+depth+' in</li>';
   } else {
-    $('list').innerHTML='<li>Area: '+(area*0.092903).toFixed(1)+' sq m ('+area.toFixed(0)+' sq ft)</li><li>Gravel base: '+base.toFixed(2)+' tons · Bedding sand: '+sand.toFixed(2)+' tons</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+(depth*25.4).toFixed(0)+' mm ('+depth+' in)</li>';
+    $('list').innerHTML='<li>Area: '+(area*0.092903).toFixed(1)+' sq m ('+area.toFixed(0)+' sq ft)</li><li>Gravel base: '+(base*0.907185).toFixed(1)+' tonnes · Bedding sand: '+(sand*0.907185).toFixed(1)+' tonnes</li><li>Polymeric sand: '+poly+' × 50 lb bags</li><li>Waste: '+$('waste').value+'% · Base depth: '+(depth*25.4).toFixed(0)+' mm ('+depth+' in)</li>';
   }
 }
 document.querySelectorAll('#f input,#f select').forEach(e=>e.addEventListener('input',()=>{
-  if(e.id==='l'||e.id==='w'){ const v=parseFloat(e.value)||0; ft[e.id]= mode==='us' ? v : v/0.3048; }
+  if(e.id==='l'||e.id==='w'){ let v=parseFloat(e.value)||0; if(v<0){ v=0; e.value='0'; } ft[e.id]= mode==='us' ? v : v/0.3048; }
   calc();
 }));
-$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-us').classList.remove('active');$('l').value=(ft.l*0.3048).toFixed(2);$('w').value=(ft.w*0.3048).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='m');presetLabels();calc();}});
-$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-uk').classList.remove('active');$('l').value=fmt(ft.l);$('w').value=fmt(ft.w);document.querySelectorAll('.u').forEach(e=>e.textContent='ft');presetLabels();calc();}});
+$('btn-uk').addEventListener('click',()=>{if(mode!=='uk'){mode='uk';$('btn-uk').classList.add('active');$('btn-uk').setAttribute('aria-pressed','true');$('btn-us').classList.remove('active');$('btn-us').setAttribute('aria-pressed','false');$('l').value=(ft.l*0.3048).toFixed(2);$('w').value=(ft.w*0.3048).toFixed(2);document.querySelectorAll('.u').forEach(e=>e.textContent='m');document.querySelectorAll('.u-in').forEach(e=>e.textContent='cm');document.querySelectorAll('.u-mm').forEach(e=>e.textContent='mm');unitOptions(true);presetLabels();calc();}});
+$('btn-us').addEventListener('click',()=>{if(mode!=='us'){mode='us';$('btn-us').classList.add('active');$('btn-us').setAttribute('aria-pressed','true');$('btn-uk').classList.remove('active');$('btn-uk').setAttribute('aria-pressed','false');$('l').value=fmt(ft.l);$('w').value=fmt(ft.w);document.querySelectorAll('.u').forEach(e=>e.textContent='ft');document.querySelectorAll('.u-in').forEach(e=>e.textContent='in');document.querySelectorAll('.u-mm').forEach(e=>e.textContent='in');unitOptions(false);presetLabels();calc();}});
 calc();
 </script>
 </Base>
