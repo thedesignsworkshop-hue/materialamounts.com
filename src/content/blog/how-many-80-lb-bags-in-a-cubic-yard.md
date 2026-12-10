@@ -1,7 +1,7 @@
 ---
 title: How Many 80 lb Bags in a Cubic Yard?
 description: How many 80 lb bags of concrete in a cubic yard? 45 bags, plus 60 lb and 40 lb counts, per cubic metre, and with waste, from manufacturer yields.
-pubDate: 2026-12-10T17:42:00
+pubDate: 2026-12-10T05:42:00
 updatedDate: ''
 author: Material Amounts
 featuredImage: ''
